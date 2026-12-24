@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te koop: Ab Degenplein 4 in Maarssen</title>
+<meta name="description" content="Tussenwoning uit 1991 met vijf slaapkamers, 114 m² woonoppervlakte, energielabel A en een achtertuin van 14 meter diep. Vraagprijs € 550.000 k.k.">
+<link rel="canonical" href="https://jk-developing.github.io/house/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Te koop: Ab Degenplein 4 in Maarssen">
+<meta property="og:description" content="Vijf slaapkamers, energielabel A en een tuin van 14 meter diep. Loop zelf rond in het 3D-model.">
+<meta property="og:image" content="https://jk-developing.github.io/house/assets/beeld/delen.jpg">
+<meta name="theme-color" content="#2a4f94">
+<link rel="icon" href="assets/beeld/icoon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/stijl.css">
+</head>
+<body>
+<a class="spring" href="#inhoud">Naar de inhoud</a>
+<header class="kop">
+  <a class="kop-naam" href="#top"><span class="nr">4</span> Ab Degenplein</a>
+  <nav aria-label="Onderdelen"><a href="#rondkijken">3D</a><a href="#fotos">Foto's</a><a href="#indeling">Indeling</a><a href="#buurt">Buurt</a></nav>
+  <a class="knop klein" href="#contact">Bezichtigen</a>
+</header>
+
+<main id="inhoud">
+<section class="gevel" id="top">
+  <div class="deur">
+    <span class="huisnummer" aria-hidden="true">4</span>
+    <div class="deur-tekst">
+      <h1><span>Ab Degenplein 4</span> Maarssen</h1>
+      <p>Tussenwoning uit 1991 met vijf slaapkamers, een tuin van 14 meter diep en water voor de deur.</p>
+      <p class="prijs">€ 550.000 <abbr title="kosten koper">k.k.</abbr></p>
+      <div class="knoppen"><a class="knop wit" href="#contact">Plan een bezichtiging</a><a class="knop rand" href="#rondkijken">Kijk rond in 3D</a></div>
+    </div>
+  </div>
+  <button class="raam" type="button" data-open="3"><img id="held" alt="Voorgevel van Ab Degenplein 4 met blauwe voordeur en zitbank" width="1200" height="800" referrerpolicy="no-referrer"></button>
+</section>
+
+<dl class="feiten">
+  <div><dt>Wonen</dt><dd>114 m²</dd></div><div><dt>Grond</dt><dd>140 m²</dd></div><div><dt>Slaapkamers</dt><dd>5</dd></div><div><dt>Energielabel</dt><dd>A</dd></div><div><dt>Oplevering</dt><dd>In overleg</dd></div>
+</dl>
+
+<section class="blok drie-d" id="rondkijken">
+  <div class="kolom">
+    <h2>Kijk zelf rond in huis</h2>
+    <p class="intro">Dit model is op schaal gemaakt met de maten van de plattegronden. Kies een verdieping, draai het huis en tik op een kamer.</p>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="lagen" role="group" aria-label="Verdieping">
+      <button data-laag="huis" aria-pressed="true">Hele huis</button><button data-laag="v2">2e verdieping</button><button data-laag="v1">1e verdieping</button><button data-laag="bg">Begane grond</button><button data-laag="tuin">Tuin</button>
+    </div>
+    <div class="podium">
+      <canvas id="doek" tabindex="0" aria-label="3D-model van het huis. Draai met de pijltjestoetsen, zoom met plus en min."></canvas>
+      <div class="labels" id="labels"></div>
+      <p class="laden" id="laden">Het 3D-model wordt geladen…</p>
+      <div class="bediening"><button id="in" aria-label="Inzoomen">+</button><button id="uit" aria-label="Uitzoomen">−</button><button id="vol" aria-label="Volledig scherm"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      <button class="terug" id="terug" hidden>Terug naar het overzicht</button>
+      <aside class="kaart" id="kaart" hidden aria-live="polite"></aside>
+    </div>
+  </div>
+  <p class="kolom klein-tekst">De meubels geven een indruk en zijn geen onderdeel van de verkoop. Aan het model kunnen geen rechten worden ontleend.</p>
+</section>
+
+<section class="blok" id="video">
+  <div class="kolom video-rij">
+    <div><h2>Rondvlucht in 45 seconden</h2><p>Van de voordeur naar de zolder, en via de woonkamer de tuin in.</p></div>
+    <div class="film" id="film"></div>
+  </div>
+</section>
+
+<section class="blok" id="fotos">
+  <div class="kolom kop-rij"><h2>Foto's</h2>
+    <div class="filter" role="group" aria-label="Foto's kiezen"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="beneden">Beneden</button><button data-f="boven">Boven</button><button data-f="buiten">Buiten</button><button data-f="buurt">Buurt</button><button data-f="plan">Plattegronden</button></div></div>
+  <div class="fotos kolom" id="raster"></div>
+  <div class="kolom"><button class="knop meer" id="meer">Toon alle foto's</button></div>
+</section>
+
+<section class="blok" id="indeling">
+  <div class="kolom">
+    <h2>Indeling en maten</h2>
+    <div class="verdiepingen">
+      <div><h3>Begane grond</h3><p>Keuken en woonkamer vormen samen één ruimte, van de straatkant tot het terras. Overal vloerverwarming.</p>
+        <table><tr><th>Binnenmaat</th><td>5,17 × 8,39 m</td></tr><tr><th>Keuken</th><td>2,81 × 3,03 m</td></tr><tr><th>Trapkast</th><td>Naast de hal</td></tr><tr><th>Plafondhoogte</th><td>2,50 m</td></tr></table></div>
+      <div><h3>Eerste verdieping</h3><p>Drie slaapkamers en een volledig betegelde badkamer met vloerverwarming.</p>
+        <table><tr><th>Slaapkamer 1, voor</th><td>2,79 × 3,58 m</td></tr><tr><th>Slaapkamer 2, achter</th><td>3,15 × 4,11 m</td></tr><tr><th>Slaapkamer 3, achter</th><td>1,92 × 3,06 m</td></tr><tr><th>Badkamer</th><td>2,48 × 1,71 m</td></tr></table></div>
+      <div><h3>Tweede verdieping</h3><p>Met een vaste trap bereikbaar. De dakkapel uit 2019 geeft een plafond van 2,75 meter.</p>
+        <table><tr><th>Slaapkamer 4, achter</th><td>3,17 × 2,95 m</td></tr><tr><th>Slaapkamer 5, voor</th><td>3,17 × 2,96 m</td></tr><tr><th>Overloop met wasplek</th><td>1,90 × 6,01 m</td></tr></table></div>
+      <div><h3>Buiten</h3><p>De achtertuin ligt op het noordoosten, de zitplek voor op het zuidwesten. Je hebt een eigen achterom.</p>
+        <table><tr><th>Achtertuin</th><td>13,94 × 5,77 m</td></tr><tr><th>Voortuin</th><td>5,35 × 2,81 m</td></tr><tr><th>Stenen berging</th><td>2,08 × 4,07 m</td></tr></table></div>
+    </div>
+    <p class="klein-tekst">Dit zijn de breedste en diepste maten van de plattegronden. Alle slaapkamers hebben een vaste netwerkaansluiting.</p>
+  </div>
+</section>
+
+<section class="blok onderhoud" id="onderhoud">
+  <div class="kolom">
+    <h2>Wat er al gedaan is</h2>
+    <ol class="jaren">
+      <li><b>2016</b><span>Elektra in het hele huis vervangen, met nieuwe groepenkast. Vloerverwarming op de begane grond en in de badkamer. Nieuwe mechanische ventilatie.</span></li>
+      <li><b>2019</b><span>Dakkapel met kunststof kozijnen.</span></li>
+      <li><b>2020</b><span>Acht zonnepanelen op het dak aan de zuidwestkant.</span></li>
+      <li><b>2021</b><span>Nieuwe combimagnetron in de keuken.</span></li>
+      <li><b>2023</b><span>Nieuwe cv-combiketel van Intergas, in eigendom.</span></li>
+      <li><b>2024</b><span>Nieuwe achterdeur en het schilderwerk buiten.</span></li>
+      <li><b>2026</b><span>Hoofdaansluiting verzwaard van één naar drie fasen.</span></li>
+    </ol>
+    <p>Het huis is volledig geïsoleerd en heeft overal dubbel glas, deels HR++ en HR+++. Er ligt glasvezel.</p>
+  </div>
+</section>
+
+<section class="blok" id="buurt">
+  <div class="kolom buurt">
+    <div>
+      <h2>Aan een rustig pleintje, vlak bij de Vecht</h2>
+      <p>Het huis staat in Zandweg-Oostwaard. Voor de deur loopt een pad langs het water. Scholen, een kinderdagverblijf, speeltuinen, de huisarts en sportvelden zijn dichtbij.</p>
+      <p>De winkels en restaurants van Maarssen-Dorp zijn een paar minuten fietsen. Aan de Vecht kun je wandelen, varen en suppen.</p>
+      <table><tr><th>Utrecht</th><td>10 minuten met de auto</td></tr><tr><th>Amsterdam</th><td>25 minuten met de auto</td></tr><tr><th>Bus</th><td>Een paar minuten lopen</td></tr><tr><th>Trein</th><td>Station Maarssen, naar Utrecht en Amsterdam</td></tr><tr><th>Parkeren</th><td>Openbaar, aan de achterzijde</td></tr></table>
+      <p><a href="https://www.openstreetmap.org/search?query=Ab%20Degenplein%204%2C%20Maarssen" target="_blank" rel="noopener">Bekijk de plek op de kaart</a></p>
+    </div>
+    <div class="buurtfotos" id="buurtfotos"></div>
+  </div>
+</section>
+
+<section class="verkoper"><div class="kolom"><h2>Waarom we verhuizen</h2><p>We wonen hier nog steeds met veel plezier. We kregen de kans om een huis te kopen met een grotere woonkamer en tuin, en daarom staat dit huis nu te koop. We hopen dat het voor de volgende bewoners net zo'n warm thuis wordt.</p></div></section>
+
+<section class="blok contact" id="contact">
+  <div class="kolom contact-rij">
+    <div><h2>Kom kijken</h2><p>Erwin Ritter van ERA Ritter Makelaardij plant de bezichtigingen en beantwoordt je vragen.</p>
+      <div class="knoppen"><a class="knop" href="tel:+31346585030">Bel 0346-585030</a><a class="knop rand-blauw" href="mailto:ritter@era.nl?subject=Bezichtiging%20Ab%20Degenplein%204%2C%20Maarssen">Mail ritter@era.nl</a></div>
+      <p>Nassaustraat 14, 3601 BG Maarssen</p></div>
+    <div><h3>Kenmerken</h3>
+      <table><tr><th>Vraagprijs</th><td>€ 550.000 k.k.</td></tr><tr><th>Type</th><td>Eengezinswoning, tussenwoning</td></tr><tr><th>Bouwjaar</th><td>1991</td></tr><tr><th>Woonoppervlakte</th><td>114 m²</td></tr><tr><th>Perceel</th><td>140 m², volle eigendom</td></tr><tr><th>Inhoud</th><td>405 m³</td></tr><tr><th>Kamers</th><td>6, waarvan 5 slaapkamers</td></tr></table>
+      <p>Ook te vinden op <a href="https://www.funda.nl/detail/koop/maarssen/huis-ab-degenplein-4/44693728/" target="_blank" rel="noopener">Funda</a>, <a href="https://www.era.nl/huizenaanbod/maarssen/ab-degenplein/4" target="_blank" rel="noopener">ERA</a> en <a href="https://www.abdegenplein4.nl" target="_blank" rel="noopener">abdegenplein4.nl</a>.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="kolom"><p>Deze pagina is met zorg gemaakt, maar er kunnen geen rechten aan worden ontleend. Foto's via ERA Ritter Makelaardij, plattegronden © Zibber.</p></div></footer>
+
+<dialog id="licht" aria-label="Foto"><img alt="" referrerpolicy="no-referrer"><p></p><button class="sluit" aria-label="Sluiten">×</button><button class="vorige" aria-label="Vorige foto">‹</button><button class="volgende" aria-label="Volgende foto">›</button></dialog>
+<noscript><p class="kolom">Zet JavaScript aan om de foto's en het 3D-model te zien.</p></noscript>
+<script src="assets/gegevens.js"></script><script src="assets/site.js"></script>
+</body>
+</html>
