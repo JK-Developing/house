@@ -35,7 +35,7 @@ window.SITE = {
     overloop:{n:'Overloop',l:'v2',p:[1.35,5.8,4.6],m:'1,90 × 6,01 m',t:'Ruim genoeg voor een bureau. Hier zitten ook de wasmachineaansluiting en de omvormer van de zonnepanelen.',f:[37,36],k:[[1.35,7.1,2.9],[1.0,6.4,7.6]]},
     slaap4:{n:'Slaapkamer 4',l:'v2',p:[3.4,5.8,6.2],m:'3,17 × 2,95 m',t:'Aan de tuinkant. Door de dakkapel is het plafond hier 2,75 m hoog.',f:[41],k:[[2.4,7.1,5.0],[4.4,6.3,7.4]]},
     slaap5:{n:'Slaapkamer 5',l:'v2',p:[3.4,5.8,2.8],m:'3,17 × 2,96 m',t:'Aan de voorzijde, met Velux-dakraam, hor en verduisterend screen. Bergruimte achter de knieschotten.',f:[43,45],k:[[2.35,7.0,3.4],[4.4,6.35,1.7]]},
-    achtertuin:{n:'Achtertuin',l:'tuin',p:[2.0,.2,13.6],m:'13,94 × 5,77 m',t:'Terras, gras en borders met verlichting in de randen. Buitenkraan en achterom.',f:[2,47,48],k:[[3.8,1.65,19.8],[2.4,1.7,9]]},
+    achtertuin:{n:'Achtertuin',l:'tuin',p:[2.0,.2,13.6],m:'13,94 × 5,77 m',t:'Terras, gras en borders met verlichting in de randen. Buitenkraan en achterom.',f:[2,47,48],k:[[3.8,2.2,19.9],[2.4,1.7,9]]},
     berging:{n:'Berging',l:'tuin',p:[1,2.7,20.5],m:'2,08 × 4,07 m',t:'Vrijstaand en van steen, met elektra en een sedumdak.',f:[2,47],k:[[4.6,1.7,17.2],[1.4,1.1,20.6]]},
     voortuin:{n:'Voortuin',l:'huis',p:[1.4,.4,-2.2],m:'5,35 × 2,81 m',t:'Op het zuidwesten, met middag- en avondzon. Het water ligt aan de overkant van het pad.',f:[5,3,50],k:[[.2,1.65,-5.6],[2.8,1.6,0]]}
   }

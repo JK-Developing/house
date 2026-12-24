@@ -9,7 +9,7 @@ const alsLijst=ns=>ns.map(n=>({n,src:S.foto(n),t:bijschrift(n)}));
 const alle=S.fotos.map(([n,,t])=>({n,src:S.foto(n),t}));
 
 // eerste foto, met eigen beeld als reserve
-const held=$('#held');held.onerror=()=>{held.onerror=null;held.src='assets/beeld/video.jpg';};held.src=S.foto(3);
+const held=$('#held');held.onerror=()=>{held.onerror=null;held.src='assets/beeld/video.jpg?v=2';};held.src=S.foto(3);
 $('.raam').onclick=()=>open(alle,0);
 
 // ---- fotovenster
@@ -37,12 +37,12 @@ $('#meer').onclick=()=>{uitgeklapt=true;raster();};raster();
 
 // ---- video
 {const F=$('#film');if(S.youtube){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(S.youtube);f.title='Rondvlucht door Ab Degenplein 4';f.loading='lazy';f.allowFullscreen=true;f.allow='fullscreen; picture-in-picture';F.append(f);}
- else F.innerHTML='<video controls playsinline preload="none" poster="assets/beeld/video.jpg" src="assets/video/rondvlucht.mp4"></video>';}
+ else F.innerHTML='<video controls playsinline preload="none" poster="assets/beeld/video.jpg?v=2" src="assets/video/rondvlucht.mp4?v=2"></video>';}
 
 // ---- 3D
 const doek=$('#doek'),labels=$('#labels'),kaart=$('#kaart'),laden=$('#laden'),V=$('#viewer');
 const AAN={huis:{a:[1,1,1,1,1,1,1],k:99},tuin:{a:[1,1,1,1,1,1,1],k:99},v2:{a:[1,1,1,1,1,0,0],k:6.95},v1:{a:[1,1,1,1,0,0,0],k:4.15},bg:{a:[1,1,1,0,0,0,0],k:1.38}};
-const BEELD={huis:{t:[2.6,3.4,-4],r:19,y:-.5,p:.32},tuin:{t:[2.6,.6,-14],r:19,y:2.62,p:.62},v2:{t:[2.6,5.4,-4.3],r:12.5,y:-.35,p:.98},v1:{t:[2.6,2.8,-4.2],r:12.5,y:-.35,p:.98},bg:{t:[2.6,.2,-4.2],r:12.5,y:-.35,p:.98}};
+const BEELD={huis:{t:[1.2,3.2,-3.5],r:21,y:-.62,p:.3},tuin:{t:[2.4,.4,-13.5],r:18,y:3.55,p:.72},v2:{t:[2.6,5.4,-4.3],r:12.5,y:-.35,p:.98},v1:{t:[2.6,2.8,-4.2],r:12.5,y:-.35,p:.98},bg:{t:[2.6,.2,-4.2],r:12.5,y:-.35,p:.98}};
 let H,laag='huis',cam={...BEELD.huis,t:[...BEELD.huis.t]},binnen=null,oog=[0,0,0],kijk={y:0,p:0},anim=null,bezig=false,gekozen=null,zicht=false;
 const vraag=()=>{if(!bezig&&H&&zicht){bezig=true;requestAnimationFrame(teken);}};
 const mix=(a,b,t)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*t):a+(b-a)*t, zacht=t=>t*t*(3-2*t);
@@ -88,7 +88,7 @@ new ResizeObserver(vraag).observe(doek);
 const script=s=>new Promise((j,n)=>{const e=document.createElement('script');e.src=s;e.onload=j;e.onerror=n;document.body.append(e);});
 let geladen=false;
 new IntersectionObserver(async([e])=>{zicht=e.isIntersecting;if(!zicht)return;if(geladen)return vraag();geladen=true;
-  try{await Promise.all([script('assets/model.js'),script('assets/viewer.js')]);await new Promise(r=>setTimeout(r,30));H=new window.Huis(doek);window.HUISMODEL=null;laden.hidden=true;window.huis={H,zet,stapIn,kies};zetLabels();cam.y=-1.0;naar(t=>{cam.y=-1.0+.5*t;},1800);}
+  try{await script('assets/viewer.js?v=2');const model=await window.Huis.laad('assets/model.bin.gz?v=2');H=new window.Huis(doek,{model});laden.hidden=true;window.huis={H,zet,stapIn,kies};zetLabels();cam.y=-1.1;naar(t=>{cam.y=-1.1+.48*t;},1800);}
   catch(x){console.error(x);laden.textContent='Het 3D-model werkt niet in deze browser. Bekijk hieronder de video en de foto\'s.';$$('.lagen button,.bediening button').forEach(b=>b.disabled=true);}
 },{rootMargin:'300px'}).observe(V);
 })();

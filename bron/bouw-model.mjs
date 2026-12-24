@@ -1,10 +1,11 @@
 // Bouwt het 3D-model van Ab Degenplein 4 uit de maten op de plattegronden (meters).
 // Assen: x = links-rechts gezien vanaf de straat, d = diepte vanaf de voorgevel, h = hoogte.
-// Uitvoer: assets/model.js      Gebruik: node bron/bouw-model.mjs
+// Uitvoer: assets/model.bin.gz      Gebruik: node bron/bouw-model.mjs
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const UIT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'model.js');
+const UIT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'model.bin.gz');
 
 const G = {terrein:0, tuin:1, bg:2, v1:3, v2:4, dak:5, buren:6};
 const M = {glad:0, steen:1, plank:2, pan:3, tegel:4, gras:5, wandtegel:6, tapijt:7, schutting:8, paneel:9, water:10, klinker:11, blad:12};
@@ -61,6 +62,8 @@ function cil(x,d,h0,h1,r0,r1,kleur,mat=0,n=20,occl=true){
     quad([x,h0,-d],p(r0,h0,i),p(r0,h0,i+1),p(r0,h0,i+1),[0,-1,0],kleur,mat,{cel:1});}
   if(occl){const r=Math.max(r0,r1)*.75;occ.push({g,b:[x-r,x+r,h0,h1,-d-r,-d+r]});}
 }
+function drie(a,b,c,n,kleur,mat,ao){ faces.push({P:[a,b,c],tri:1,n,m:a,kleur:rgb(kleur),mat,g,ao}); }
+const tint=(k,f)=>'#'+rgb(k).map(v=>Math.max(0,Math.min(255,Math.round(v*f))).toString(16).padStart(2,'0')).join('');
 let zaad=7; const rnd=()=>(zaad=(zaad*16807)%2147483647)/2147483647;
 const rnd2=(a,b)=>{const v=Math.sin(a*127.1+b*311.7+zaad%97)*43758.5;return v-Math.floor(v)};
 function struik(x,d,h,rx,rh,rd,kleur,ruw=.22){
@@ -71,7 +74,15 @@ function struik(x,d,h,rx,rh,rd,kleur,ruw=.22){
     pt.push([x+v[0]*rx*r,Math.max(-.1,h+v[1]*rh*r),-d+v[2]*rd*r,v]);}
   for(let j=0;j<N;j++)for(let i=0;i<Mv;i++){const k=j*(Mv+1)+i,a=pt[k],b=pt[k+1],c=pt[k+Mv+2],e=pt[k+Mv+1];
     faces.push({P:[a,b,e,c].map(q=>q.slice(0,3)),nu:1,nv:1,n:null,N:[a,b,e,c].map(q=>q[3]),m:[x,h,-d],kleur:rgb(kleur),mat:M.blad,g,
-      ao:[a,b,e,c].map(q=>.45+.5*Math.max(0,q[3][1]*.6+.4))});}
+      ao:[a,b,e,c].map(q=>.32+.42*Math.max(0,q[3][1]*.6+.4))});}
+  // blaadjes op de buitenkant
+  const ver=g===G.buren&&(x>12||d>9), aantalB=Math.round(Math.min(ver?130:1500,Math.max(40,(rx+rd)*(rh+.2)*(ver?100:1100))));
+  for(let i=0;i<aantalB;i++){const k0=Math.floor(rnd()*(pt.length-Mv-2)),u0=rnd(),w0=rnd(),M3=(A,B,t)=>A.map((e,z)=>e+(B[z]-e)*t),vl=q=>[q[0],q[1],q[2],...q[3]],m0=M3(M3(vl(pt[k0]),vl(pt[k0+1]),u0),M3(vl(pt[k0+Mv+1]),vl(pt[k0+Mv+2]),u0),w0),q=m0.slice(0,3),v=m0.slice(3);if(q[1]<.02)continue;const j=()=>(rnd()-.5)*.2;
+    const c=[q[0]+v[0]*.02+j(),q[1]+v[1]*.02+j(),q[2]+v[2]*.02+j()],l=ver?.05+rnd()*.05:.026+rnd()*.034;
+    let n=[v[0]+(rnd()-.5)*1.1,v[1]+rnd()*.7,v[2]+(rnd()-.5)*1.1];const L=Math.hypot(...n)||1;n=n.map(u=>u/L);
+    const up=Math.abs(n[1])>.9?[1,0,0]:[0,1,0];let a=[n[1]*up[2]-n[2]*up[1],n[2]*up[0]-n[0]*up[2],n[0]*up[1]-n[1]*up[0]];const La=Math.hypot(...a);a=a.map(u=>u/La);
+    const b=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]],h0=rnd()*6.28,P=k=>[0,1,2].map(u=>c[u]+(a[u]*Math.cos(h0+k)+b[u]*Math.sin(h0+k))*l);
+    drie(P(0),P(2.3),P(4),n,tint(kleur,.85+rnd()*.5),M.blad,[.95,.8,.8]);}
   occ.push({g,b:[x-rx*.6,x+rx*.6,Math.max(0,h-rh*.8),h+rh*.6,-d-rd*.6,-d+rd*.6]});
 }
 function ruit(x0,x1,d0,d1,h0,h1){ // dunne ruit
@@ -83,7 +94,7 @@ function ruit(x0,x1,d0,d1,h0,h1){ // dunne ruit
 // ---------- kleuren uit de foto's
 const STEEN='#c0a99a', PLINT='#8b6d5e', WIT='#eeeeea', STUC='#f0eee9', KOZ='#f4f4f1', DEUR='#3f629f', PLAFOND='#f7f6f3',
   TEAL='#5f7a82', EIK='#c9b291', PVC='#a39383', LAMINAAT='#94897d', TAPIJT='#8b8987', KEUKEN='#e9e6df', BLAD='#3a3b3e',
-  PANNEN='#55575a', BANK='#77736f', WENGE='#5c4a40', BEIGE='#cfc6ba', ANTR='#55514e', HOUTGRIJS='#9a9184', GROEN='#5e7a3e';
+  PANNEN='#4f5256', PANVOOR='#80766a', BANK='#77736f', WENGE='#5c4a40', BEIGE='#cfc6ba', ANTR='#55514e', HOUTGRIJS='#9a9184', GROEN='#5e7a3e';
 
 const B=5.17, DI=8.39, W=.3;
 // wand langs x met openingen [x0,x1,onder,boven]
@@ -144,6 +155,9 @@ g=G.bg;
 box(-W,B+W,-W,DI+W,-.3,-.005,PLINT,M.steen); 
 box(0,B,0,DI,-.005,0,PVC,M.plank,{cel:.3});
 gevel(0,2.5,[[1.05,2.25,.02,2.3],[3.11,4.30,.95,2.25]],[[.62,2.85,.55,2.3],[3.31,4.21,.02,2.3]],0,2.6);
+const ORANJE='#bb9280';
+wandX(-W,1.05,-.306,-.3,0,2.6,[],ORANJE,M.steen);
+box(5.38,5.47,-.4,-.31,0,5.2,'#b9bbbb');box(5.38,5.47,DI+.31,DI+.4,0,5.2,'#b9bbbb');
 // voordeur met zijlicht
 box(1.05,1.12,-.24,-.16,.02,2.3,KOZ);box(2.18,2.25,-.24,-.16,.02,2.3,KOZ);box(1.05,2.25,-.24,-.16,2.22,2.3,KOZ);box(1.93,2.0,-.24,-.16,.02,2.22,KOZ);
 box(1.12,1.93,-.22,-.17,.03,2.22,DEUR,M.schutting,{a:[KOZ,0]}); box(1.42,1.62,-.235,-.22,1.0,1.05,'#c8c8c4'); box(1.84,1.88,-.26,-.22,1.0,1.18,'#c8c8c4');
@@ -206,7 +220,7 @@ box(.12,.5,8.2,8.34,.05,2.42,'#6a5c56',M.schutting); box(4.35,4.6,8.24,8.34,.05,
 g=G.v1; let H=2.75;
 vloer(H,TAPIJT,M.tapijt,[0,.86,2.03,4.02]);
 gevel(H,H+2.49,[[.5,1.01,1.45,2.2],[2.66,3.78,.9,2.35]],[[.62,1.78,.85,2.3],[2.83,4.05,.85,2.3]],H-.15,H+2.6);
-raam(.5,1.01,-.2,H+1.45,H+2.2);box(.45,1.06,-.42,-.3,H+2.2,H+2.5,KOZ);
+wandX(-W,1.05,-.306,-.3,2.6,5.25,[[.5,1.01,1.6,2.35],[1.045,1.05,0,2.65]],ORANJE,M.steen); raam(.5,1.01,-.2,H+1.45,H+2.2);box(.45,1.06,-.42,-.3,H+2.2,H+2.5,KOZ);
 raam(2.66,3.78,-.2,H+.9,H+2.35);box(2.6,3.84,-.44,-.3,H+2.35,H+2.6,KOZ);box(2.62,3.82,-.36,-.28,H+.83,H+.9,PLINT);
 raam(.62,1.78,DI+.2,H+.85,H+2.3);raam(2.83,4.05,DI+.2,H+.85,H+2.3);[[.62,1.78],[2.83,4.05]].forEach(([a,b])=>{box(a-.05,b+.05,DI+.3,DI+.38,H+.78,H+.85,PLINT);box(a-.05,b+.05,DI+.3,DI+.38,H+2.3,H+2.4,KOZ);box(a-.05,b+.05,DI-.12,DI+.01,H+.8,H+.85,KOZ);});
 box(2.6,3.84,-.01,.12,H+.85,H+.9,KOZ);
@@ -280,7 +294,7 @@ box(2.2,3.3,1.64,2.05,H,H+.6,'#f3f2ef');
 // =================== DAK ===================
 g=G.dak;
 const T=.24, DZ={b:[PANNEN,M.pan],o:[PLAFOND,0],s:[KOZ,0]};
-const helling=(x0,x1,a,b)=>poly(x0,x1,[[a,hi(a)],[b,hi(b)],[b,hi(b)+T],[a,hi(a)+T]],KOZ,0,DZ);
+const helling=(x0,x1,a,b)=>poly(x0,x1,[[a,hi(a)],[b,hi(b)],[b,hi(b)+T],[a,hi(a)+T]],KOZ,0,{...DZ,b:[b<=4.2?PANVOOR:PANNEN,M.pan]});
 const X0=-W,X1=B+W;
 helling(X0,3.04,-.55,4.2);helling(4.02,X1,-.55,4.2);helling(3.04,4.02,-.55,1.97);helling(3.04,4.02,2.91,4.2);
 const DK0=.25,DK1=4.88;
@@ -296,8 +310,9 @@ poly(DK0,.37,[[4.77,8.25],[7.72,8.25],[7.72,hi(7.72)]],STUC,0,{l:['#dfe0dd',M.sc
  glas.push({g,q:[p(3.12,2.05,T),p(3.94,2.05,T),p(3.94,2.83,T),p(3.12,2.83,T)],n:[0,.79,.61]});}
 // 8 zonnepanelen op het voordakvlak
 const pan=(x,a,b)=>poly(x,x+1.02,[[a,hi(a)+T+.06],[b,hi(b)+T+.06],[b,hi(b)+T+.1],[a,hi(a)+T+.1]],'#1a2130',M.paneel);
-for(let i=0;i<5;i++)pan(-.02+i*1.05,.12,1.5); for(let i=0;i<3;i++)pan(-.12+i*1.05,1.58,2.96);
-cil(.2,3.75,hi(3.75)+.2,hi(3.75)+.95,.07,.07,'#a9adaf');cil(1.2,3.75,hi(3.75)+.2,hi(3.75)+.95,.09,.09,'#a9adaf');cil(1.2,3.75,hi(3.75)+.85,hi(3.75)+1.0,.13,.05,'#55585a');
+const pan2=(x,a,b)=>poly(x,x+1.7,[[a,hi(a)+T+.06],[b,hi(b)+T+.06],[b,hi(b)+T+.1],[a,hi(a)+T+.1]],'#1a2130',M.paneel);
+for(let i=0;i<5;i++)pan(.02+i*1.05,-.05,1.3); for(let i=0;i<3;i++)pan2(.75,1.38+i*.83,2.17+i*.83);
+cil(-.05,2.9,hi(2.9)+.15,hi(2.9)+1.05,.09,.09,'#a9adaf');cil(-.05,2.9,hi(2.9)+1.0,hi(2.9)+1.15,.13,.06,'#55585a');
 
 // =================== TUIN ===================
 g=G.tuin; const TL=-.16,TR=5.3,V=-.08;
@@ -306,7 +321,7 @@ box(.52,3.2,12.26,17.4,-.2,V+.02,'#75835a',M.gras,{cel:.5}); box(.52,3.2,17.4,18
 box(.48,.54,10.7,17.4,-.2,.14,'#77787a');box(.52,3.2,17.38,17.44,-.2,.14,'#77787a');box(4.38,4.44,12.26,18.3,-.2,.14,'#77787a');box(4.4,TR,12.2,12.26,-.2,.14,'#77787a');box(TL,.52,10.64,10.7,-.2,.14,'#77787a');
 // schuttingen
 const HK='#9a8f80'; box(TL-.06,TL,11.6,18.3,-.2,1.75,HK,M.schutting); box(TR,TR+.06,DI+W,22.6,-.2,1.8,HK,M.schutting); box(3.2,TR+.06,22.6,22.66,-.2,1.85,HK,M.schutting); box(2.07,2.2,22.55,22.66,-.2,1.9,HK); box(2.2,3.1,22.6,22.64,-.15,1.8,'#8b7f70',M.schutting); box(3.1,3.2,22.55,22.66,-.2,1.9,HK);
-box(-.3,-.16,DI+W,11.6,-.2,2.75,STEEN,M.steen);box(-.36,-.1,DI+W,11.66,2.75,2.97,KOZ); // buurmuur bij het terras
+box(-.3,-.16,DI+W,11.6,-.2,2.74,STEEN,M.steen); // muur van de aanbouw van nummer 2
 // berging
 {const s=[STEEN,M.steen|WAND]; const [a,b,c,e]=[TL,2.07,18.36,22.6];
  box(a,b,c,c+.1,-.2,2.28,'#d8d2ca',WAND,{v:s});box(a,b,e-.1,e,-.2,2.28,'#d8d2ca',WAND,{a:s});box(a,a+.1,c+.1,e-.1,-.2,2.28,'#d8d2ca',WAND,{l:s});
@@ -327,32 +342,128 @@ cil(2.75,12.0,V,.95,.17,.3,'#bfb6a8',0,18);struik(2.75,12.0,1.1,.28,.3,.28,'#7b8
 box(TL,TR,-3.1,-W,-.2,V,'#85807b',M.tegel); 
 box(2.0,5.15,-3.1,-2.3,-.2,.32,'#85837f',M.klinker);box(2.12,5.03,-2.98,-2.42,.32,.35,'#5b4c3f');struik(2.75,-2.7,.72,.62,.62,.5,'#5f7440');struik(3.7,-2.7,.45,.55,.3,.35,'#6d8b45');struik(4.6,-2.7,.5,.55,.35,.35,'#58743c');
 box(TL,.36,-3.1,-1.4,-.2,.25,'#85837f',M.klinker);struik(.1,-2.3,.45,.3,.35,.75,'#7a9148');
-cil(.55,-.75,V,.82,.26,.26,'#2f3133',0,18);cil(.55,-.75,.2,.55,.31,.31,'#2f3133',0,18);
+cil(.55,-.75,V,.37,.24,.31,'#34373a',0,24);cil(.55,-.75,.37,.82,.31,.25,'#34373a',0,24);
 box(2.75,4.6,-1.0,-.4,.2,.42,'#d9d5cd',M.tapijt);box(2.75,4.6,-.5,-.36,.42,.78,'#d9d5cd',M.tapijt);box(2.68,2.75,-1.02,-.36,V,.6,'#3e4246');box(4.6,4.67,-1.02,-.36,V,.6,'#3e4246');
 cil(4.98,-.7,V,.75,.2,.27,'#2b2d2f',0,18);struik(4.98,-.7,.95,.25,.25,.25,'#7d8a4c');
 
-// =================== TERREIN ===================
+// =================== OMGEVING (naar luchtfoto en Street View) ===================
 g=G.terrein;
-const TK={cel:1.5,geenOcc:true};
-box(-22,27,-5.3,-3.1,-.5,-.1,'#8a857f',M.klinker,TK); box(-22,27,-8.4,-5.3,-.5,-.12,'#77855c',M.gras,TK); box(-22,27,-12.6,-8.4,-.9,-.55,'#5d7480',M.water,TK); box(-22,27,-15.5,-12.6,-.6,-.12,'#77855c',M.gras,TK);
-box(-22,-.3,-3.1,22.66,-.5,-.12,'#7d8765',M.gras,TK);box(5.47,27,-3.1,22.66,-.5,-.12,'#7d8765',M.gras,TK);box(-22,27,22.66,29,-.5,-.12,'#8a857f',M.klinker,TK);box(-.3,5.47,-3.1,22.66,-.5,-.2,'#77736d',0,TK);
-for(let i=0;i<420;i++){const x=-21+rnd()*47,d=-8.3-rnd()*.8,h=.7+rnd()*.9;if(x>1&&x<6&&rnd()<.75)continue;const k=['#c9b27c','#b89f68','#d6c392'][i%3],b=.035,t=(rnd()-.5)*.25,p=[[x-b,-.5,-d],[x+b,-.5,-d],[x+t,h,-d]],q=[[x,-.5,-d-b],[x,-.5,-d+b],[x+t,h,-d+t]];
-  for(const r of [p,q]) faces.push({P:[r[0],r[1],r[2],r[2]],nu:1,nv:1,n:null,N:[0,0,0,0].map(()=>[0,.8,.6]),m:r[0],kleur:rgb(k),mat:0,g,ao:[.45,.45,1,1],plat:1});}
-const boom=(x,d,k)=>{cil(x,d,-.2,2.1,.32,.26,'#6b5d50',M.blad,10);cil(x,d,2.0,2.5,.42,.36,'#6b5d50',M.blad,10);struik(x,d,3.9,1.5,1.7,1.5,k,.3);struik(x+.7,d+.3,3.4,1.0,1.1,1.0,k,.3);struik(x-.7,d-.3,3.5,1.0,1.1,1.0,k,.3);};
-boom(-8,-6.8,'#a9a55c');boom(14,-6.6,'#b5a758');boom(23,-6.9,'#a3a35a');
+const TK={cel:2.5,geenOcc:true}, XL=-28, XR=38.5, GRAS='#77855c', PAD='#837f7a';
+box(XL,XR,-5.2,-3.1,-.5,-.1,PAD,M.klinker,TK); // pad langs het water
+box(XL,XR,-7.6,-5.2,-.6,-.12,GRAS,M.gras,TK);
+poly(XL,XR,[[-7.6,-.12],[-10.6,-.75],[-10.6,-1.2],[-7.6,-1.2]],GRAS,M.gras);
+box(XL,XR,-17.2,-10.4,-1.3,-.72,'#566a74',M.water,TK);
+poly(XL,XR,[[-17,-.75],[-20,-.12],[-20,-1.2],[-17,-1.2]],GRAS,M.gras); box(XL,XR,-25,-20,-.6,-.12,GRAS,M.gras,TK); box(XL,XR,-27.5,-25,-.6,-.1,PAD,M.klinker,TK);
+// plattegrond van de buren, alleen zichtbaar als een verdieping is opengeklapt
+box(-6.07,-.3,-W,DI+W,-.13,-.1,'#a9b0b0',0,TK);box(5.47,34.4,-W,DI+W,-.13,-.1,'#a9b0b0',0,TK);
+// steeg naast nummer 2, brandgang en parkeerplein achter
+const HK2=-6.07; // buitenkant kopgevel nummer 2
+box(-9.3,HK2-.5,-3.1,24.6,-.5,-.1,PAD,M.klinker,TK); box(HK2-.5,HK2,-3.1,22.66,-.5,-.12,GRAS,M.gras,TK);
+box(XL,-9.3,-3.1,24.6,-.5,-.14,'#8f8d88',M.tegel,TK); box(HK2,-.3,-3.1,22.66,-.5,-.12,'#8f8d88',M.tegel,TK);
+box(-9.3,XR,22.66,24.6,-.5,-.1,PAD,M.klinker,TK); box(XL,XR,24.6,40,-.5,-.1,'#7f7a75',M.klinker,TK);
+box(5.47,34.4,-3.1,22.66,-.5,-.12,'#8b8781',M.tegel,TK);box(34.4,XR,-3.1,22.66,-.5,-.12,GRAS,M.gras,TK);box(-.3,5.47,-3.1,22.66,-.5,-.2,'#77736d',0,TK);
+// riet: dichte winterkraag aan de huiskant, dun aan de overkant
+for(let i=0;i<8200;i++){const over=i>7400,x=XL+1+rnd()*(XR-XL-2),d=over?-17-rnd()*.8:-8.3-rnd()*2.6;
+  if(!over&&rnd()<.25+.3*Math.sin(x*.8+1.3)*Math.sin(x*.31))continue;
+  const gr=over?-.75:-.12-(-7.6-d)*.21,h=gr+(over?.5+rnd()*.5:.85+rnd()*1.0)*(1-.3*Math.max(0,Math.sin(x*.9))),b=.014+rnd()*.016,a=rnd()*3.14,dx=Math.cos(a)*b,dz=Math.sin(a)*b,t=(rnd()-.35)*.35,u=(rnd()-.5)*.3;
+  const k=tint(['#cdb585','#b99d6b','#d8c596','#a88e60','#c2ab7e'][i%5],.8+rnd()*.35);
+  drie([x-dx,gr-.1,-d-dz],[x+dx,gr-.1,-d+dz],[x+t,h,-d+u],[0,.75,.66],k,0,[.3,.3,1]);
+  if(i%3===0)drie([x+t-.03,h-.05,-d+u],[x+t+.03,h-.05,-d+u],[x+t+.06,h+.17,-d+u],[0,.75,.66],tint('#a58763',.8+rnd()*.4),0,[.8,.8,1]);}
+// gras- en bladsprieten
+for(let i=0;i<2600;i++){const x=XL+1+rnd()*(XR-XL-2),d=rnd()<.7?-5.25-rnd()*2.6:-20.2-rnd()*4.5,h=.05+rnd()*.1,b=.012,a=rnd()*3;drie([x-Math.cos(a)*b,-.13,-d-Math.sin(a)*b],[x+Math.cos(a)*b,-.13,-d+Math.sin(a)*b],[x+(rnd()-.5)*.08,-.12+h,-d+(rnd()-.5)*.08],[0,1,0],tint(i%9?'#7f9158':'#a5733f',.8+rnd()*.4),0,[.55,.55,1]);}
+// takken en bomen
+function tak(p,q,r0,r1,k){const v=[0,1,2].map(i=>q[i]-p[i]),l=Math.hypot(...v)||1,n=v.map(u=>u/l),up=Math.abs(n[1])>.9?[1,0,0]:[0,1,0];let a=[n[1]*up[2]-n[2]*up[1],n[2]*up[0]-n[0]*up[2],n[0]*up[1]-n[1]*up[0]];const L=Math.hypot(...a);a=a.map(u=>u/L);const b=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]];
+  const m=r0>.05?6:3,R=(c,r,i)=>[0,1,2].map(u=>c[u]+(a[u]*Math.cos(i/m*6.28319)+b[u]*Math.sin(i/m*6.28319))*r);
+  for(let i=0;i<m;i++){const h=(i+.5)/m*6.28319,N=[0,1,2].map(u=>a[u]*Math.cos(h)+b[u]*Math.sin(h));drie(R(p,r0,i),R(p,r0,i+1),R(q,r1,i),N,k,0,[.8,.8,.9]);if(r1>.008)drie(R(q,r1,i),R(p,r0,i+1),R(q,r1,i+1),N,k,0,[.9,.8,.9]);}}
+function blaadje(c,l,k){const n=[rnd()-.5,rnd()*.8+.2,rnd()-.5],L=Math.hypot(...n),a=rnd()*6;const P=t=>[c[0]+Math.cos(a+t)*l,c[1]+Math.sin(a*1.7+t)*l*.7,c[2]+Math.sin(a+t)*l];drie(P(0),P(2.1),P(4.2),n.map(u=>u/L),k,0,[.9,.9,.9]);}
+function boom(x,d,h,kroon,bladKl,dicht=1){const st='#6a5d50';const top=[x+(rnd()-.5)*.4,h*.38,-d];tak([x,-.2,-d],top,.05*h*.55,.036*h*.5,st);
+  const groei=(p,dir,l,r,n)=>{const q=[0,1,2].map(i=>p[i]+dir[i]*l);tak(p,q,r,r*.62,st);if(n===0||r<.012){for(let i=0;i<3*dicht;i++)blaadje([0,1,2].map(u=>q[u]+(rnd()-.5)*.8),.07+rnd()*.06,tint(bladKl[Math.floor(rnd()*bladKl.length)],.8+rnd()*.4));return;}
+    const m=n>3?3:2+(rnd()<.4);for(let i=0;i<m;i++){let v=dir.map(u=>u+(rnd()-.5)*1.25);v[1]+=.22;const L=Math.hypot(...v);groei(q,v.map(u=>u/L),l*(.68+rnd()*.16),r*.62,n-1);}};
+  for(let i=0;i<4;i++){const a=i*1.6+rnd();const v=[Math.cos(a)*kroon,.75,Math.sin(a)*kroon],L=Math.hypot(...v);groei(top,v.map(u=>u/L),h*.2,.02*h*.55,4);}
+  occ.push({g,b:[x-.2,x+.2,0,h*.38,-d-.2,-d+.2]});}
+function knotwilg(x,d){const st='#5b4f45';cil(x,d,-.3,2.0,.42,.36,st,M.blad,14);cil(x,d,1.8,2.35,.46,.62,st,M.blad,14);struik(x,d,2.35,.62,.35,.62,'#5b4f45',.3);
+  for(let i=0;i<300;i++){const a=rnd()*6.283,o=.1+Math.pow(rnd(),.7)*1.35,l=2.6+rnd()*2.0,p=[x+Math.cos(a)*.42*rnd(),2.35+rnd()*.25,-d+Math.sin(a)*.42*rnd()],m=[p[0]+Math.cos(a)*o*l*.33,p[1]+l*.55,p[2]+Math.sin(a)*o*l*.33],q=[m[0]+Math.cos(a)*o*l*.2,m[1]+l*.45,m[2]+Math.sin(a)*o*l*.2];
+    const k=tint(['#8d7a4f','#7c6d4a','#9b8b55'][i%3],.85+rnd()*.3);tak(p,m,.013,.008,k);tak(m,q,.008,.002,k);for(let j=0;j<3;j++){const t=rnd();blaadje([0,1,2].map(u=>m[u]+(q[u]-m[u])*t+(rnd()-.5)*.12),.045+rnd()*.03,tint('#a3a266',.8+rnd()*.4));}}}
+knotwilg(11.3,-7.0);
+boom(-15.5,-6.6,6.2,.7,['#c99a4a','#b98a3f'],.7);
+[[-13,-21.6,10.5],[-3.5,-21.2,11.5],[17,-21.4,11],[28,-21.8,10]].forEach(([x,d,h])=>boom(x,d,h,.95,['#b5793f','#a8693a','#c2934d','#9a7a44'],1.3));
+boom(9.5,33,11,1,['#c2934d','#b5793f'],1); boom(-13,31,8,.9,['#b5793f','#c99a4a'],1);
+// lantaarnpalen
+[[-9.9,-5.5],[15.8,-6.2]].forEach(([x,d])=>{cil(x,d,-.1,3.9,.06,.045,'#2f6b66',0,10);cil(x,d,3.9,4.0,.1,.34,'#8f9694',0,18);cil(x,d,4.0,4.1,.34,.3,'#c9cecd',0,18);});
+// haag op het parkeerplein
+for(let i=0;i<9;i++)struik(2+i*1.5,27.5,.35,.95,.5,1.0,['#6b6a45','#7d6a48','#5f6b41'][i%3]);
 
-// =================== BUREN (vereenvoudigd) ===================
-g=G.buren;
-const BR='#b9a396';
-for(const [a,b] of [[-6.05,-.31],[5.48,11.2],[11.2,16.95],[-11.8,-6.05]]){
-  poly(a,b,[[-W,-.2],[DI+W,-.2],[DI+W,hi(DI+W)],[4.2,hi(4.2)],[-W,hi(-W)]],BR,M.steen,{b:[PANNEN,M.pan]});
-  for(const [p,q] of [[-.55,4.2],[4.2,8.95]]) poly(a,b,[[p,hi(p)],[q,hi(q)],[q,hi(q)+T],[p,hi(p)+T]],KOZ,0,DZ);
+// =================== RIJ NR 2 EN NR 6 T/M 14 ===================
+g=G.buren; cel=1.1;
+const GLASB='#46555f', BR=STEEN, SW=[STEEN,M.steen];
+function buurhuis(a,b,sp,o){ // sp: gespiegeld t.o.v. nummer 4
+  const rug={b:[PANNEN,M.pan]};
+  poly(a,b,[[-W,-.2],[DI+W,-.2],[DI+W,hi(DI+W)],[4.2,hi(4.2)],[-W,hi(-W)]],BR,M.steen,rug);
+  poly(a,b,[[-.55,hi(-.55)],[4.2,hi(4.2)],[4.2,hi(4.2)+T],[-.55,hi(-.55)+T]],KOZ,0,{...DZ,b:[PANVOOR,M.pan]});
+  poly(a,b,[[4.2,hi(4.2)],[8.95,hi(8.95)],[8.95,hi(8.95)+T],[4.2,hi(4.2)+T]],KOZ,0,DZ);
+  box(a,b,4.1,4.3,hi(4.2)+T-.06,hi(4.2)+T+.07,'#6a6258');
   box(a,b,-.62,-.3,5.22,5.5,KOZ);box(a,b,DI+.3,DI+.55,5.22,5.45,KOZ);
-  const s=a<0&&a>-7?1:0, X=v=>s?b-(v+.3):a+(v+.3); const r=(u,v,d,h0,h1,k)=>{const p=Math.min(X(u),X(v)),q=Math.max(X(u),X(v));box(p,q,d<0?d:d-.03,d<0?d+.03:d,h0,h1,KOZ);box(p+.07,q-.07,d<0?d-.01:d-.0,d<0?d:d+.01,h0+.07,h1-.07,k);};
-  r(1.05,2.25,-.33,0,2.3,'#34508a');r(3.11,4.3,-.33,.95,2.25,'#4a5963');r(.5,1.01,-.33,4.2,4.95,'#4a5963');r(2.66,3.78,-.33,3.65,5.1,'#4a5963');
-  r(.62,2.85,DI+.33,.5,2.3,'#4a5963');r(3.3,4.2,DI+.33,0,2.3,'#4a5963');r(.62,1.78,DI+.33,3.6,5.05,'#4a5963');r(2.83,4.05,DI+.33,3.6,5.05,'#4a5963');
-  {const p=Math.min(X(.72),X(2.4)),q=Math.max(X(.72),X(2.4));box(p,q,-1.0,-.3,2.42,2.62,KOZ);}
+  const X=v=>sp?b-(v+.3):a+(v+.3), S=(u,v,f)=>f(Math.min(X(u),X(v)),Math.max(X(u),X(v)));
+  const r=(u,v,d,h0,h1,k,kz=KOZ)=>S(u,v,(p,q)=>{const n=d<0?-1:1;const D=(x0,x1,t0,t1,y0,y1,c)=>box(x0,x1,d+(n<0?-t1:t0),d+(n<0?-t0:t1),y0,y1,c);
+    D(p,q,0,.03,h0,h1,k);D(p,q,.0,.07,h0,h0+.07,kz);D(p,q,0,.07,h1-.07,h1,kz);D(p,p+.07,0,.07,h0,h1,kz);D(q-.07,q,0,.07,h0,h1,kz);});
+  // oranje metselwerk rond de voordeur
+  S(-.3,1.05,(p,q)=>{box(p,q,-.305,-.3,0,5.22,ORANJE,M.steen);});
+  const v=-.306,ac=DI+W;
+  r(1.05,2.25,v,0,2.3,o.deur);S(1.98,2.2,(p,q)=>box(p,q,-.36,-.33,.75,2.2,GLASB));S(1.9,2.0,(p,q)=>box(p,q,-.38,-.31,0,2.3,KOZ));S(1.3,1.55,(p,q)=>box(p,q,-.35,-.335,1.0,1.05,'#c8c8c4'));
+  r(3.11,4.3,v,.95,2.25,GLASB);S(3.06,4.35,(p,q)=>{box(p,q,-.42,-.3,2.25,2.42,KOZ);box(p,q,-.37,-.3,.88,.95,PLINT);});
+  r(.5,1.01,v,4.2,4.95,GLASB);r(2.66,3.78,v,3.65,5.1,GLASB);S(2.62,3.82,(p,q)=>box(p,q,-.37,-.3,3.58,3.65,PLINT));
+  if(o.lamellen)for(let h=1.05;h<2.15;h+=.09)S(3.2,4.2,(p,q)=>box(p,q,-.35,-.335,h,h+.06,'#e9e7e2'));
+  if(o.portiek){S(.2,3.0,(p,q)=>{poly(p,q,[[-2.2,2.45],[-W,3.15],[-W,3.35],[-2.2,2.65]],'#8b7a6c',0,{b:['#8d7f70',M.pan],o:[KOZ,0]});});S(.2,.45,(p,q)=>box(p,q,-2.0,-W,-.1,2.55,STEEN,M.steen));S(2.75,3.0,(p,q)=>box(p,q,-2.0,-W,-.1,2.55,STEEN,M.steen));}
+  else S(.72,2.4,(p,q)=>box(p,q,-1.02,-.3,2.42,2.62,KOZ));
+  r(.62,1.78,ac,3.6,5.05,GLASB);r(2.83,4.05,ac,3.6,5.05,GLASB);
+  if(!o.aanbouw){r(.62,2.85,ac,.5,2.3,GLASB);r(3.3,4.2,ac,0,2.3,GLASB);}
+  if(o.dakkapel)S(.25,4.88,(p,q)=>{box(p,q,4.5,7.72,hi(7.72),8.25,'#dfe0dd');if(o.dakkapel==='pan')poly(p-.1,q+.1,[[4.5,8.55],[7.95,8.25],[7.95,8.4],[4.5,8.7]],KOZ,0,{b:[PANNEN,M.pan]});else box(p-.1,q+.1,4.4,7.95,8.25,8.5,KOZ,0,{b:['#6d7073',0]});
+    const w=(q-p-.3)/4;for(let i=0;i<4;i++){const u=p+.15+i*w;box(u,u+w,7.72,7.75,6.35,8.12,KOZ);box(u+.07,u+w-.07,7.75,7.76,6.42,8.05,GLASB);}});
+  const dr=(u,d0,d1,k='#5d6c77')=>S(u,u+.95,(p,q)=>{poly(p,q,[[d0,hi(d0)+T],[d1,hi(d1)+T],[d1,hi(d1)+T+.08],[d0,hi(d0)+T+.08]],'#8a8c8e',0,{b:[k,0]});});
+  (o.dakraam||[]).forEach(q=>dr(...q));
+  const pn=(x,d0,d1,w=1.02)=>poly(x,x+w,[[d0,hi(d0)+T+.06],[d1,hi(d1)+T+.06],[d1,hi(d1)+T+.1],[d0,hi(d0)+T+.1]],'#1a2130',M.paneel);
+  (o.panelen||[]).forEach(([u,d0,d1,w=1.02])=>pn(sp?b-u-w-.3:a+u+.3,d0,d1,w));
+  S(-.05,.05,(p,q)=>cil((p+q)/2+(sp?-.45:.45),2.9,hi(2.9)+.15,hi(2.9)+1.05,.09,.09,'#a9adaf'));
 }
+const rij=n=>5.48+n*5.78, vijf=(d0,d1,skip=[])=>[0,1,2,3,4].filter(i=>!skip.includes(i)).map(i=>[.02+i*1.05,d0,d1]);
+// nummer 2: hoekhuis, dichte kopgevel, aanbouw achter, tien panelen
+buurhuis(HK2,-.31,true,{deur:'#26365f',aanbouw:1,dakraam:[[2.6,5.4,6.5]],panelen:[...vijf(.35,1.7),...vijf(1.75,3.1)]});
+box(HK2,-.31,DI+W,11.6,-.2,2.75,STEEN,M.steen);box(HK2-.08,-.1,DI+W,11.7,2.75,2.97,KOZ,0,{b:['#54575a',0]});box(-4.9,-2.0,11.6,11.63,.05,2.3,KOZ);box(-4.8,-3.5,11.63,11.64,.12,2.22,GLASB);box(-3.4,-2.1,11.63,11.64,.12,2.22,GLASB);
+box(HK2+.03,HK2+.12,-.4,-.31,0,5.2,'#b9bbbb');box(HK2+.03,HK2+.12,DI+.31,DI+.4,2.9,5.2,'#b9bbbb');
+// nummer 6 t/m 14
+buurhuis(rij(0),rij(1),true,{deur:'#6e7377',lamellen:1,dakkapel:'pan',dakraam:[[2.2,2.0,2.95]],panelen:[...vijf(.0,1.35),...vijf(2.05,3.4,[1,2])]});
+buurhuis(rij(1),rij(2),false,{deur:'#26365f',portiek:1,dakkapel:'pan',dakraam:[[3.2,1.9,2.8]]});
+buurhuis(rij(2),rij(3),true,{deur:'#5b7a5d',dakraam:[[2.4,1.9,2.8],[2.5,5.6,6.5]]});
+buurhuis(rij(3),rij(4),false,{deur:'#26365f',dakkapel:'plat',dakraam:[[3.2,1.9,2.8]]});
+buurhuis(rij(4),rij(5),true,{deur:'#34508a',dakkapel:'pan',panelen:[...vijf(.0,1.35),[.02,1.5,2.85],[1.07,1.5,2.85]]});
+// haagje langs de kopgevel
+for(let i=0;i<9;i++)struik(HK2-.28,.2+i*1.15,.35,.26,.42,.7,['#5f7a42','#6b8248'][i%2]);
+// voortuin nummer 2
+[[-5.3,.55],[-4.2,.45],[-3.1,.5]].forEach(([x,h],i)=>struik(x,-2.7,h,.55,h*.75,.4,['#7c8e52','#8a7f58','#6b8a45'][i]));box(-6.0,-2.4,-3.1,-2.3,-.2,.22,'#85837f',M.klinker);
+struik(-5.6,-1.6,1.25,.6,.75,.6,'#7d8f55');cil(-5.6,-1.6,-.1,.7,.05,.05,'#6a5d50',0,8);
+cil(-.95,-.75,-.1,.37,.24,.31,'#34373a',0,24);cil(-.95,-.75,.37,.82,.31,.25,'#34373a',0,24);
+cil(-3.6,-.95,.68,.71,.3,.3,'#4a423c',0,16);cil(-3.6,-.95,-.1,.68,.03,.03,'#2d2d2f',0,8);
+box(-5.9,-5.35,-.95,-.4,-.1,.95,'#2b2f33');box(-5.92,-5.33,-.98,-.38,.95,1.03,'#2f55a0');
+// voortuin nummer 6: sierhek, bankje en boompje
+for(let x=5.5;x<11;x+=.14)box(x,x+.018,-3.05,-3.03,-.1,.78+.06*Math.sin(x*9),'#1c1d20',0,{geenOcc:true,cel:2});for(let d=-3.0;d<-.5;d+=.14)box(5.42,5.44,d,d+.018,-.1,.78,'#1c1d20',0,{geenOcc:true,cel:2});
+[.08,.62].forEach(h=>{box(5.42,11.05,-3.05,-3.03,h,h+.03,'#1c1d20');box(5.42,5.44,-3.05,-.4,h,h+.03,'#1c1d20');});
+for(let i=0;i<4;i++)box(7.2,8.9,-2.75+i*.11,-2.67+i*.11,.38,.41,'#232427');for(let i=0;i<3;i++)box(7.2,8.9,-2.78,-2.75,.48+i*.13,.57+i*.13,'#232427');[7.25,8.8].forEach(x=>box(x,x+.05,-2.78,-2.35,-.1,.38,'#232427'));
+cil(6.6,-1.9,-.1,1.2,.035,.03,'#6a5d50',0,8);struik(6.6,-1.9,1.75,.85,.7,.7,'#72843f');struik(9.6,-1.6,1.5,.7,.6,.6,'#72843f');cil(9.6,-1.6,-.1,1.1,.035,.03,'#6a5d50',0,8);
+for(let i=0;i<14;i++)struik(17.4+i*1.2+rnd()*.4,-1.7-rnd()*1.0,.3+rnd()*.35,.5,.45+rnd()*.3,.45,['#6b8248','#8b8a4a','#5c7a40','#a98a45'][i%4]);
+// achtertuinen: bergingen, schuttingen, groen
+const schuur=(a,b,dak)=>{box(a,b,18.36,22.6,-.2,2.28,STEEN,M.steen);box(a-.05,b+.05,18.28,22.68,2.28,2.44,KOZ);box(a+.05,b-.05,18.4,22.55,2.44,2.5,dak,dak==='#8c8a52'?M.blad:0);};
+schuur(-2.45,-.24,'#8c8a52');schuur(8.7,10.95,'#5a5d60');schuur(11.0,13.2,'#5a5d60');schuur(20.2,22.4,'#5a5d60');schuur(22.5,24.7,'#5a5d60');schuur(31.8,34,'#5a5d60');
+box(5.75,8.65,19.4,22.5,2.3,2.38,'#a8b6bd');[[5.8,19.45],[8.5,19.45]].forEach(([x,d])=>box(x,x+.1,d,d+.1,-.1,2.3,'#e4e4e0'));
+box(5.4,8.4,DI+W,10.3,-.2,2.7,STEEN,M.steen);box(5.37,8.5,DI+W,10.4,2.7,2.92,KOZ,0,{b:['#3b3d40',0]});
+const sch=(x,d0,d1)=>box(x,x+.06,d0,d1,-.2,1.8,HK,M.schutting);
+sch(HK2-.06,11.6,22.6);[1,2,3,4,5].forEach(n=>sch(rij(n),DI+W,22.6));box(HK2,-2.5,22.6,22.66,-.2,1.8,HK,M.schutting);box(5.36,8.7,22.6,22.66,-.2,1.85,HK,M.schutting);box(13.2,20.2,22.6,22.66,-.2,1.8,HK,M.schutting);box(24.7,31.8,22.6,22.66,-.2,1.8,HK,M.schutting);
+{const c=[-3.2,-.1,-15.2];for(let i=0;i<28;i++){const a=i/28*6.28319,b=(i+1)/28*6.28319,r=1.7;quad(c,[c[0]+Math.cos(b)*r,c[1],c[2]+Math.sin(b)*r],[c[0]+Math.cos(a)*r,c[1],c[2]+Math.sin(a)*r],[c[0]+Math.cos(a)*r,c[1],c[2]+Math.sin(a)*r],[0,1,0],'#75835a',M.gras,{cel:3});}}
+for(let i=0;i<26;i++){const x=6+rnd()*27;struik(x,11.5+rnd()*6,.4+rnd()*.5,.55+rnd()*.3,.5+rnd()*.5,.55,['#5f7a42','#7c8a48','#a88a48','#546f3c'][i%4]);}
+[[-5.5,12.6],[-5.5,14],[-1.0,16.9],[-2,17.6]].forEach(([x,d])=>struik(x,d,.5,.4,.6,.5,'#5f7a42'));
+// tuin van Buitenweg 208, aan de andere kant van de steeg
+box(-9.36,-9.3,2.9,10,-.2,1.8,HK,M.schutting);box(-9.36,-9.3,14.5,22.6,-.2,1.8,HK,M.schutting);box(-22,-12.4,-.1,-.04,-.2,1.8,HK,M.schutting);
+for(const [a,b,c,e] of [[-12.4,-9.3,-.1,2.9],[-13.6,-9.3,10,14.5]]){box(a,b,c,e,-.2,2.4,STEEN,M.steen);box(a-.06,b+.06,c-.06,e+.06,2.4,2.62,KOZ,0,{b:['#5a5d60',0]});}
+for(let i=0;i<8;i++)struik(-15+rnd()*4,5+rnd()*3.5,.5,.6,.6,.6,['#5f7a42','#7c8a48'][i%2]);
 
 // =================== LICHTBAK ===================
 const RAYS=[];{const n=48;for(let i=0;i<n;i++){const u=(i+.5)/n,p=i*2.399963,r=Math.sqrt(u);RAYS.push([r*Math.cos(p),r*Math.sin(p),Math.sqrt(1-u)]);}}
@@ -377,15 +488,18 @@ for(const f of faces){
     f.a1=doe(bs,tris); f.a2=(f.g>=2&&f.g<=4)?doe(bs.filter(o=>o.g===f.g),tris.filter(o=>o.g===f.g)):f.a1;
   } else f.a1=f.a2=f.ao;
   const s=aantal; f.P.forEach((p,i)=>{verts.push([p,f.N?f.N[i]:f.n,f.mat,f.kleur,f.a1[i],f.a2[i],f.g]);aantal++;});
-  const I=(idx[f.g]??=[]); for(let j=0;j<f.nv;j++)for(let i=0;i<f.nu;i++){const a=s+j*(f.nu+1)+i,b=a+1,c=b+f.nu+1,e=a+f.nu+1;
+  const I=(idx[f.g]??=[]); if(f.tri){I.push(s,s+1,s+2);continue;} for(let j=0;j<f.nv;j++)for(let i=0;i<f.nu;i++){const a=s+j*(f.nu+1)+i,b=a+1,c=b+f.nu+1,e=a+f.nu+1;
     const deg=(p,q)=>p.every((v,k)=>Math.abs(v-q[k])<1e-5),P=k=>f.P[k-s]; 
     const v=(k,l)=>f.a1[k-s]+f.a1[l-s]; const T2=v(a,c)>v(b,e)?[[a,b,c],[a,c,e]]:[[a,b,e],[b,c,e]];
     for(const t of T2) if(!deg(P(t[0]),P(t[1]))&&!deg(P(t[1]),P(t[2]))&&!deg(P(t[0]),P(t[2]))) I.push(...t);}
 }
-const buf=Buffer.alloc(aantal*16); verts.forEach(([p,n,m,k,a1,a2,gr],i)=>{const o=i*16;p.forEach((v,j)=>buf.writeInt16LE(Math.round(v*1000),o+j*2));buf.writeUInt8(Math.round(Math.min(1,a2)*255),o+6);buf.writeUInt8(gr,o+7);n.forEach((v,j)=>buf.writeInt8(Math.round(v*127),o+8+j));buf.writeUInt8(m,o+11);k.forEach((v,j)=>buf.writeUInt8(v,o+12+j));buf.writeUInt8(Math.round(Math.min(1,a1)*255),o+15);});
+const buf=Buffer.alloc(aantal*16); verts.forEach(([p,n,m,k,a1,a2,gr],i)=>{const o=i*16;p.forEach((v,j)=>buf.writeInt16LE(Math.round(v/40*32767),o+j*2));buf.writeUInt8(Math.round(Math.min(1,a2)*255),o+6);buf.writeUInt8(gr,o+7);n.forEach((v,j)=>buf.writeInt8(Math.round(v*127),o+8+j));buf.writeUInt8(m,o+11);k.forEach((v,j)=>buf.writeUInt8(v,o+12+j));buf.writeUInt8(Math.round(Math.min(1,a1)*255),o+15);});
 let all=[];const ber={};for(const k of Object.keys(idx)){ber[k]=[all.length,idx[k].length];for(const v of idx[k])all.push(v);}
 const ib=Buffer.alloc(all.length*4);all.forEach((v,i)=>ib.writeUInt32LE(v,i*4));
 const gv=[];const gb={};for(let k=0;k<7;k++){const L=glas.filter(q=>q.g===k);gb[k]=[gv.length/6,L.length*6];for(const {q,n} of L)[0,1,2,0,2,3].forEach(i=>gv.push(...q[i],...n));}
 fs.mkdirSync(path.dirname(UIT),{recursive:true});
-fs.writeFileSync(UIT,`// Gemaakt door bron/bouw-model.mjs\nwindow.HUISMODEL=${JSON.stringify({v:buf.toString('base64'),i:ib.toString('base64'),ber,glas:gv.map(v=>+v.toFixed(3)),gb})};\n`);
+// bestand: 4 bytes lengte van de kop, kop als JSON, punten, indexen, glas (alles samen gecomprimeerd)
+const gf=Buffer.from(new Float32Array(gv).buffer), kop=Buffer.from(JSON.stringify({punten:buf.length,index:ib.length,glas:gf.length,ber,gb}).padEnd(1020,' '));
+const len=Buffer.alloc(4);len.writeUInt32LE(kop.length);
+fs.writeFileSync(UIT,zlib.gzipSync(Buffer.concat([len,kop,buf,ib,gf]),{level:9}));
 console.log({vlakken:faces.length,punten:aantal,driehoeken:all.length/3,occ:occ.length,sec:(Date.now()-start)/1000,kb:fs.statSync(UIT).size/1024|0});
