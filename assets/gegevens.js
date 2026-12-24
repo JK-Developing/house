@@ -1,10 +1,8 @@
 // Hier pas je de foto's en de video aan.
 window.SITE = {
-  // Map met de foto's. Nu de openbare foto's van de makelaar.
-  // Eigen kopieën gebruiken? Zet ze in de map 'fotos' als 1.jpg, 2.jpg, ... en maak hiervan:
-  //   foto: n => `fotos/${n}.jpg`,
-  foto: n => `https://www.era.nl/blobs/era/w1200h800/69607/2026/49/maarssen-ab-degenplein-4-foto-${n}.jpg`,
-  plattegrond: n => `https://www.era.nl/blobs/era/37529/2026/49/maarssen-ab-degenplein-4-plattegrond-${n}.jpg`,
+  // De foto's en plattegronden staan in de map 'fotos'.
+  foto: n => `fotos/${n}.jpg`,
+  plattegrond: n => `fotos/plattegrond-${n}.jpg`,
 
   // Staat de video op YouTube? Vul dan hier de code in (het deel na 'v=' in de link).
   // Leeg laten betekent: de video in assets/video wordt afgespeeld.

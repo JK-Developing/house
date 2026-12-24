@@ -25,11 +25,8 @@ De prijs staat ook in `<meta name="description">` boven in `index.html` en in he
 
 ### Foto's
 
-De foto's worden rechtstreeks van era.nl geladen. Haalt de makelaar de advertentie weg, dan verdwijnen ze ook hier.
-Zet je eigen bestanden in de map `fotos` als `1.jpg`, `2.jpg` enzovoort, en pas in `assets/gegevens.js` de regel `foto:` aan zoals daar staat.
-
-Of laat GitHub alles in één keer ophalen: ga naar **Actions**, kies **Foto's ophalen** en klik op **Run workflow**.
-De site wordt pas omgezet als alle bestanden goed binnen zijn.
+De foto's staan in de map `fotos` als `1.jpg`, `2.jpg` enzovoort, de plattegronden als `plattegrond-201.jpg` enzovoort.
+Een foto vervangen? Zet een nieuw bestand met dezelfde naam in die map.
 
 ### Video op YouTube
 
