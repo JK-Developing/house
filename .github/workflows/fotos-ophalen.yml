@@ -1,0 +1,35 @@
+name: Foto's ophalen
+
+# Start met de hand: Actions > Foto's ophalen > Run workflow
+on: workflow_dispatch
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Foto's downloaden
+        run: node bron/haal-fotos.mjs
+      - name: Opslaan in de repo
+        id: opslaan
+        run: |
+          git add -A fotos assets/gegevens.js index.html README.md
+          if git diff --cached --quiet; then echo "Niets gewijzigd"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Foto's en plattegronden in de repo gezet"
+          git push origin HEAD:main
+          echo "nieuw=ja" >> "$GITHUB_OUTPUT"
+      - name: Site opnieuw publiceren
+        if: steps.opslaan.outputs.nieuw == 'ja'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

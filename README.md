@@ -28,6 +28,9 @@ De prijs staat ook in `<meta name="description">` boven in `index.html` en in he
 De foto's worden rechtstreeks van era.nl geladen. Haalt de makelaar de advertentie weg, dan verdwijnen ze ook hier.
 Zet je eigen bestanden in de map `fotos` als `1.jpg`, `2.jpg` enzovoort, en pas in `assets/gegevens.js` de regel `foto:` aan zoals daar staat.
 
+Of laat GitHub alles in één keer ophalen: ga naar **Actions**, kies **Foto's ophalen** en klik op **Run workflow**.
+De site wordt pas omgezet als alle bestanden goed binnen zijn.
+
 ### Video op YouTube
 
 Upload de video naar YouTube (`assets/video/rondvlucht.mp4`, of het grotere bestand van betere kwaliteit) en vul in `assets/gegevens.js` bij `youtube:` de code uit de link in
