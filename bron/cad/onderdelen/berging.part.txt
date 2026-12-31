@@ -1,0 +1,21 @@
+partdown 3
+part "Stenen berging" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#b8937f"
+  made by "bricklaying"
+
+  // Muren van de vrijstaande berging
+  sketch muren_schets on xy(-300 mm) {
+    buiten = rect(2230 mm, 4240 mm, center: [-1630 mm, 20480 mm])
+    binnen = rect(2030 mm, 4040 mm, center: [-1630 mm, 20480 mm])
+    muren = buiten - binnen
+  }
+  muren = extrude(muren_schets, 2580 mm)
+  // Deuropening aan de tuinkant
+  sketch deur_schets on yz(-495 mm) {
+    opening_1 = rect(850 mm, 2060 mm, center: [21175 mm, 950 mm])
+  }
+  deur = cut(deur_schets, depth: 140 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Gevel eerste verdieping" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#b8937f"
+  made by "bricklaying"
+
+  // Buitenmuren van de eerste verdieping
+  sketch ring_schets on xy(2665 mm) {
+    buiten = rect(5770 mm, 8990 mm, center: [0, 4195 mm])
+    binnen = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+    muren = buiten - binnen
+  }
+  ring = extrude(ring_schets, 2485 mm)
+  // Badkamerraam en slaapkamer 1
+  sketch voorzijde_schets on xz(400 mm) {
+    opening_1 = rect(510 mm, 750 mm, center: [-1830 mm, 4575 mm])
+    opening_2 = rect(1120 mm, 1450 mm, center: [635 mm, 4375 mm])
+  }
+  voorzijde = cut(voorzijde_schets, depth: 460 mm)
+  // Slaapkamer 3 en slaapkamer 2
+  sketch achterzijde_schets on xz(-8330 mm) {
+    opening_1 = rect(1160 mm, 1450 mm, center: [-1385 mm, 4325 mm])
+    opening_2 = rect(1220 mm, 1450 mm, center: [855 mm, 4325 mm])
+  }
+  achterzijde = cut(achterzijde_schets, depth: 470 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

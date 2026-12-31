@@ -1,0 +1,19 @@
+partdown 3
+part "Regenton en potten voor" {
+  material "Kunststof" (density: 950 kg/m3)
+  color "#34373a"
+  made by mold
+
+  // Regenton naast de voordeur
+  sketch ton_schets on xz(750 mm) {
+    profiel = polygon([[-2165 mm, -80 mm], [-1925 mm, -80 mm], [-1860 mm, 300 mm], [-1860 mm, 500 mm], [-1910 mm, 820 mm], [-2165 mm, 820 mm]])
+  }
+  ton = revolve(ton_schets, axis: y, at: -2165 mm)
+  // Hoge pot bij het keukenraam
+  sketch pot_schets on xz(800 mm) {
+    profiel = polygon([[2315 mm, -80 mm], [2505 mm, -80 mm], [2595 mm, 780 mm], [2615 mm, 780 mm], [2615 mm, 830 mm], [2315 mm, 830 mm]])
+  }
+  pot = revolve(pot_schets, axis: y, at: 2315 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

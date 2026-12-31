@@ -1,0 +1,13 @@
+partdown 3
+part "Planten in de potten" {
+  material "Beplanting" (density: 250 kg/m3)
+  color "#6b7a44"
+  made by "planting"
+
+  // rough: vorm van het groen is een indruk, de soort en maat verschillen per seizoen
+  groen = sculpt([ball([2315 mm, -800 mm, 950 mm], d: [500 mm, 500 mm, 360 mm]), ball([-135 mm, 11900 mm, 980 mm], d: [420 mm, 420 mm, 400 mm]), raise(ball([1110 mm, 5530 mm, 590 mm], d: [6620 mm, 27120 mm, 4340 mm]), by: 30 mm, rough: 170 mm)], blend: 120 mm, detail: 30 mm)
+  // Begint boven de aarde
+  grens_1 = cut(below: xy(832 mm))
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

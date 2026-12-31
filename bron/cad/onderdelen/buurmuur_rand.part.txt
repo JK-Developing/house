@@ -1,0 +1,14 @@
+partdown 3
+part "Dakrand van de aanbouw" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#eeeeea"
+  made by fold
+
+  // Witte dakrand
+  sketch rand_schets on xy(2560 mm) {
+    vlak_1 = rect(210 mm, 2875 mm, center: [-2800 mm, 10222.5 mm])
+  }
+  rand = extrude(rand_schets, 220 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

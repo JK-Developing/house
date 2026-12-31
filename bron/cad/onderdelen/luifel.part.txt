@@ -1,0 +1,14 @@
+partdown 3
+part "Luifel" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#efefea"
+  made by fold
+
+  // Luifel boven de voordeur, met schuine voorkant
+  sketch luifel_schets on yz(-1865 mm) {
+    doorsnede = polygon([[-306 mm, 2420 mm], [-960 mm, 2420 mm], [-1020 mm, 2470 mm], [-1020 mm, 2620 mm], [-306 mm, 2620 mm]])
+  }
+  luifel = extrude(luifel_schets, 1540 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

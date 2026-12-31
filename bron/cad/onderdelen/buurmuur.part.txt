@@ -1,0 +1,14 @@
+partdown 3
+part "Muur van de aanbouw op nummer 2" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#b8937f"
+  made by "bricklaying"
+
+  // Zijmuur langs het terras
+  sketch muur_schets on xy(-300 mm) {
+    vlak_1 = rect(140 mm, 2910 mm, center: [-2815 mm, 10145 mm])
+  }
+  muur = extrude(muur_schets, 2860 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

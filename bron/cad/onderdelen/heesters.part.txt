@@ -1,0 +1,17 @@
+partdown 3
+part "Heesters in de borders" {
+  material "Beplanting" (density: 250 kg/m3)
+  color "#7f8a4a"
+  made by "planting"
+
+  // rough: vorm van het groen is een indruk, de soort en maat verschillen per seizoen
+  groen = sculpt([ball([2295 mm, 12700 mm, 560 mm], d: [660 mm, 860 mm, 1120 mm]), ball([2295 mm, 13460 mm, 430 mm], d: [660 mm, 860 mm, 860 mm]), ball([2295 mm, 14220 mm, 620 mm], d: [660 mm, 860 mm, 1240 mm]), ball([2295 mm, 14980 mm, 450 mm], d: [660 mm, 860 mm, 900 mm]), ball([2295 mm, 15740 mm, 700 mm], d: [660 mm, 860 mm, 1400 mm]), ball([2295 mm, 16500 mm, 480 mm], d: [660 mm, 860 mm, 960 mm]), ball([2295 mm, 17260 mm, 520 mm], d: [660 mm, 860 mm, 1040 mm]), ball([2295 mm, 18020 mm, 760 mm], d: [660 mm, 860 mm, 1520 mm]), ball([-1685 mm, 17850 mm, 500 mm], d: [600 mm, 600 mm, 960 mm]), ball([115 mm, 17850 mm, 620 mm], d: [640 mm, 600 mm, 1200 mm]), ball([-785 mm, 17880 mm, 330 mm], d: [640 mm, 560 mm, 620 mm]), raise(ball([320 mm, 15360 mm, 760 mm], d: [10020 mm, 13160 mm, 5360 mm]), by: 80 mm, rough: 170 mm)], blend: 120 mm, detail: 60 mm)
+  // Begint op de grond
+  grens_1 = cut(below: xy(22 mm))
+  // Blijft binnen de schutting
+  grens_2 = cut(above: yz(2713 mm))
+  // Stopt bij de berging
+  grens_3 = cut(below: xz(-18340 mm))
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

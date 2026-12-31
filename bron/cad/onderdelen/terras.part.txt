@@ -1,0 +1,40 @@
+partdown 3
+part "Terras" {
+  material "Betontegel" (density: 2300 kg/m3)
+  color "#77797b"
+  made by cast
+
+  // Terras achter en plein bij de berging
+  sketch achter_schets on xy(-300 mm) {
+    vlak_1 = rect(5460 mm, 2910 mm, center: [-15 mm, 10145 mm])
+    vlak_2 = rect(4730 mm, 660 mm, center: [350 mm, 11930 mm])
+    vlak_3 = rect(3230 mm, 4300 mm, center: [1100 mm, 20450 mm])
+  }
+  achter = extrude(achter_schets, 220 mm)
+  // Tegels in de voortuin
+  sketch voor_schets on xy(-300 mm) {
+    vlak_1 = rect(5460 mm, 2000 mm, center: [-15 mm, -1300 mm])
+    vlak_2 = rect(2060 mm, 850 mm, center: [-1715 mm, -2725 mm])
+  }
+  voor = extrude(voor_schets, 220 mm)
+  // Voegen om de 60 cm
+  sketch voegen_achter_schets on xy(-80 mm) {
+    dwars = rect(5460 mm, 8 mm, center: [-15 mm, 9290 mm])
+    langs = rect(8 mm, 3570 mm, center: [-2145 mm, 10475 mm])
+    dwars_alle = repeat(dwars, at: row(from: [0, 0], to: [0, 2400 mm], count: 5))
+    langs_alle = repeat(langs, at: row(from: [0, 0], to: [4800 mm, 0], count: 9))
+    voegen = dwars_alle + langs_alle
+  }
+  voegen_achter = cut(voegen_achter_schets, depth: 6 mm)
+  // Voegen in de voortuin
+  sketch voegen_voor_schets on xy(-80 mm) {
+    dwars = rect(5460 mm, 8 mm, center: [-15 mm, -1700 mm])
+    langs = rect(8 mm, 2000 mm, center: [-2145 mm, -1300 mm])
+    dwars_alle = repeat(dwars, at: row(from: [0, 0], to: [0, 1200 mm], count: 3))
+    langs_alle = repeat(langs, at: row(from: [0, 0], to: [4800 mm, 0], count: 9))
+    voegen = dwars_alle + langs_alle
+  }
+  voegen_voor = cut(voegen_voor_schets, depth: 6 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

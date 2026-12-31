@@ -1,0 +1,14 @@
+partdown 3
+part "Tuinpad" {
+  material "Klinker" (density: 2100 kg/m3)
+  color "#8a817a"
+  made by mold
+
+  // Pad van het terras naar de achterom
+  sketch pad_schets on xy(-300 mm) {
+    vlak_1 = rect(1200 mm, 6040 mm, center: [1215 mm, 15280 mm])
+  }
+  pad = extrude(pad_schets, 220 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

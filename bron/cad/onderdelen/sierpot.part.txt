@@ -1,0 +1,14 @@
+partdown 3
+part "Betonnen pot op het terras" {
+  material "Beton" (density: 2200 kg/m3)
+  color "#bdb6aa"
+  made by cast
+
+  // Grote lichte pot bij het gazon
+  sketch pot_schets on xz(-11900 mm) {
+    profiel = polygon([[-135 mm, -80 mm], [45 mm, -80 mm], [135 mm, 500 mm], [175 mm, 900 mm], [115 mm, 900 mm], [95 mm, 800 mm], [-135 mm, 800 mm]])
+  }
+  pot = revolve(pot_schets, axis: y, at: -135 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

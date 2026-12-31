@@ -1,0 +1,14 @@
+partdown 3
+part "Glas tuindeur" {
+  material "Glas" (density: 2500 kg/m3)
+  color "#9fb9c6"
+  made by "glass cutting"
+
+  // Hoge ruit in de tuindeur
+  sketch ruit_schets on xz(-8602 mm) {
+    ruit_1 = rect(570 mm, 1950 mm, center: [1175 mm, 1160 mm])
+  }
+  ruit = extrude(ruit_schets, 24 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

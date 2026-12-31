@@ -1,0 +1,14 @@
+partdown 3
+part "Bitumen op de dakkapel" {
+  material "Bitumen" (density: 1100 kg/m3)
+  color "#5d6063"
+  made by cut
+
+  // Donkere dakbedekking binnen de randen
+  sketch laag_schets on xy(8500 mm) {
+    vlak_1 = rect(4670 mm, 3020 mm, center: [-20 mm, 6360 mm])
+  }
+  laag = extrude(laag_schets, 10 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

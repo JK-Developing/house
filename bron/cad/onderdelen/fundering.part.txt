@@ -1,0 +1,14 @@
+partdown 3
+part "Fundering" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#8b8782"
+  made by cast
+
+  // Betonnen voet onder de gevels
+  sketch voet_schets on xy(-300 mm) {
+    vlak_1 = rect(5770 mm, 8990 mm, center: [0, 4195 mm])
+  }
+  voet = extrude(voet_schets, 280 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

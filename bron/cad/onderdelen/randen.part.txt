@@ -1,0 +1,23 @@
+partdown 3
+part "Opsluitbanden en plantenbak" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#8f8f8c"
+  made by cast
+
+  // Randen langs de borders
+  sketch banden_schets on xy(-300 mm) {
+    vlak_1 = rect(50 mm, 5840 mm, center: [-2040 mm, 14520 mm])
+    vlak_2 = rect(2630 mm, 50 mm, center: [-700 mm, 17415 mm])
+    vlak_3 = rect(40 mm, 6040 mm, center: [1835 mm, 15280 mm])
+  }
+  banden = extrude(banden_schets, 360 mm)
+  // Betonnen bak in de voortuin
+  sketch bak_schets on xy(-300 mm) {
+    buiten = rect(3400 mm, 850 mm, center: [1015 mm, -2725 mm])
+    binnen = rect(3200 mm, 650 mm, center: [1015 mm, -2725 mm])
+    bak = buiten - binnen
+  }
+  bak = extrude(bak_schets, 620 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

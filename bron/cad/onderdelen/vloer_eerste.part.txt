@@ -1,0 +1,19 @@
+partdown 3
+part "Vloer eerste verdieping" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#8d8a87"
+  made by cast
+
+  // Betonvloer met trapgat
+  sketch vloer_schets on xy(2500 mm) {
+    vlak_1 = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+  }
+  vloer = extrude(vloer_schets, 250 mm)
+  // Trapgat
+  sketch trapgat_schets on xy(2750 mm) {
+    gat = rect(860 mm, 1990 mm, center: [-2155 mm, 3025 mm])
+  }
+  trapgat = cut(trapgat_schets, depth: 250 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

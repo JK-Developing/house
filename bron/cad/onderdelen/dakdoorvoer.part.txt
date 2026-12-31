@@ -1,0 +1,19 @@
+partdown 3
+part "Rookgasafvoer" {
+  material "304 stainless" (density: 8000 kg/m3)
+  color "#aeb2b4"
+  made by "sheet metal work"
+
+  // Pijp met kap, links van de panelen
+  sketch pijp_schets on xz(-2600 mm) {
+
+    profiel = polygon([[-2335 mm, 7300 mm], [-2255 mm, 7300 mm], [-2255 mm, 8300 mm], [-2200 mm, 8330 mm], [-2200 mm, 8380 mm], [-2245 mm, 8480 mm], [-2335 mm, 8480 mm]])
+  }
+  pijp = revolve(pijp_schets, axis: y, at: -2335 mm)
+  sketch dakdeel_schets on yz {
+    onder = polygon([[1000 mm, 6412.8 mm], [3600 mm, 8444.2 mm], [3600 mm, 5000 mm], [1000 mm, 5000 mm]])
+  }
+  dakdeel = cut(dakdeel_schets)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

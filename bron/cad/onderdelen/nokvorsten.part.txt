@@ -1,0 +1,14 @@
+partdown 3
+part "Nokvorsten" {
+  material "Beton" (density: 2300 kg/m3)
+  color "#55524d"
+  made by mold
+
+  // Ronde vorsten over de nok
+  sketch nok_schets on yz(-2885 mm) {
+    kap = polygon([[4060 mm, 8781 mm], [4200 mm, 8859 mm], [4340 mm, 8781 mm], [4340 mm, 8852 mm], [4270 mm, 8942 mm], [4130 mm, 8942 mm], [4060 mm, 8852 mm]])
+  }
+  nok = extrude(nok_schets, 5770 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Dakgoten" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#eeeeea"
+  made by fold
+
+  // Bakgoot met witte boeiplank aan de straatkant
+  sketch voor_schets on yz(-2885 mm) {
+    bak = polygon([[-306 mm, 5220 mm], [-576 mm, 5220 mm], [-636 mm, 5500 mm], [-606 mm, 5500 mm], [-551 mm, 5250 mm], [-336 mm, 5250 mm], [-336 mm, 5380 mm], [-306 mm, 5380 mm]])
+  }
+  voor = extrude(voor_schets, 5770 mm)
+  // Bakgoot met witte boeiplank aan de tuinkant
+  sketch achter_schets on yz(-2885 mm) {
+    bak = polygon([[8690 mm, 5220 mm], [8960 mm, 5220 mm], [9020 mm, 5500 mm], [8990 mm, 5500 mm], [8935 mm, 5250 mm], [8720 mm, 5250 mm], [8720 mm, 5380 mm], [8690 mm, 5380 mm]])
+  }
+  achter = extrude(achter_schets, 5770 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

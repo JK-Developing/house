@@ -54,9 +54,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lagen button:hover,.filter button:hover{border-color:var(--deur)}
 .lagen [aria-pressed=true],.filter [aria-pressed=true]{background:var(--nacht);border-color:var(--nacht);color:#fff}
 .podium{position:relative;height:min(44rem,78svh);overflow:hidden}
-#doek{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-3px}#doek:active{cursor:grabbing}
+:is(#doek,#bouwdoek){display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-3px}:is(#doek,#bouwdoek):active{cursor:grabbing}
 .viewer:fullscreen{display:flex;flex-direction:column}.viewer:fullscreen .podium{flex:1;height:auto}.viewer:fullscreen .lagen{padding-top:.9rem}.viewer.vast{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column}.viewer.vast .podium{flex:1;height:auto}.viewer.vast .lagen{padding-top:.9rem}
-.viewer:fullscreen #doek,.viewer.vast #doek{touch-action:none}
+.viewer:fullscreen :is(#doek,#bouwdoek),.viewer.vast :is(#doek,#bouwdoek){touch-action:none}
 .labels button{position:absolute;left:0;top:0;padding:.3rem .7rem;min-height:2.2rem;background:#fff;border:0;border-bottom:3px solid var(--deur);font-weight:600;font-size:.95rem;white-space:nowrap;will-change:transform}
 .labels button:hover,.labels [aria-pressed=true]{background:var(--deur);color:#fff}
 .laden{position:absolute;inset:0;display:grid;place-items:center;margin:auto;padding:2rem;text-align:center;pointer-events:none}
@@ -66,6 +66,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bediening button:hover{background:var(--nacht);color:#fff}
 .terug{position:absolute;left:1rem;top:1rem;background:var(--nacht);color:#fff;border:0;padding:.6rem 1rem;font-weight:600}
 .terug[hidden],.kaart[hidden]{display:none}
+#bouwmodel{background:var(--mist)}#bouwmodel .lagen{background:var(--mist)}
+.schuif{display:flex;align-items:center;gap:1.2rem;padding-block:1rem;background:var(--mist);max-width:none;padding-inline:max(var(--rand),calc((100vw - 78rem)/2 + var(--rand)))}.schuif label{font-weight:600;white-space:nowrap}.schuif input{flex:1;min-width:0;height:2.75rem;accent-color:var(--deur);cursor:pointer}
+.onderdeel{position:absolute;left:max(1rem,calc((100vw - 78rem)/2 + var(--rand)));bottom:1.2rem;margin:0;padding:.7rem 1.1rem;background:#fff;border-bottom:3px solid var(--deur);max-width:calc(100% - 2rem)}.onderdeel b{display:block}.onderdeel[hidden]{display:none}
 .kaart{position:absolute;right:max(1rem,calc((100vw - 78rem)/2 + var(--rand)));bottom:1.2rem;width:min(23rem,calc(100% - 2rem));background:#fff;padding:1.2rem 1.3rem 1.3rem}
 .kaart h3{padding-right:2rem;margin-bottom:.1em}.kaart .maat{font-weight:600;color:var(--steen);margin-bottom:.5rem}.kaart p{font-size:1rem;line-height:1.5;margin-bottom:.8rem}
 .kaart .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.9rem}.kaart .mini button{padding:0;border:0;aspect-ratio:3/2;overflow:hidden;background:var(--lucht)}.kaart .mini img{width:100%;height:100%;object-fit:cover}
@@ -112,9 +115,9 @@ dialog button{position:absolute;width:3.2rem;height:3.2rem;border:0;background:#
  .kop nav{display:none}
  .gevel{grid-template-columns:1fr;min-height:0}.deur{border-width:.5rem}.raam{aspect-ratio:3/2;min-height:0;border-width:.5rem;order:-1}
  .feiten{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem}
- .podium{height:auto}#doek{height:62svh}.viewer.vast #doek{height:100%}
+ .podium{height:auto}:is(#doek,#bouwdoek){height:62svh}.viewer.vast :is(#doek,#bouwdoek){height:100%}
  .kaart{position:relative;right:auto;bottom:auto;width:auto;margin:0}
- .viewer.vast .podium{display:flex;flex-direction:column}.viewer.vast #doek{flex:1;min-height:0;height:auto}
+ .viewer.vast .podium{display:flex;flex-direction:column}.viewer.vast :is(#doek,#bouwdoek){flex:1;min-height:0;height:auto}
  .labels button{font-size:.85rem;padding:.2rem .5rem;min-height:2rem}
  .video-rij,.buurt,.contact-rij,.verdiepingen{grid-template-columns:1fr}.video-rij{gap:.5rem}
  .fotos{grid-template-columns:repeat(2,1fr);gap:.45rem}.fotos button{grid-column:span 1}.fotos button.groot{grid-column:span 2}.fotos button.groot+button.groot{grid-column:span 1}.fotos button:last-child:nth-child(5n+1){grid-column:span 2}.fotos.plan button{grid-column:span 1}

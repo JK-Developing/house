@@ -1,0 +1,50 @@
+partdown 3
+part "Zonnepanelen" {
+  material "Zonnepaneel" (density: 1500 kg/m3)
+  color "#1d2636"
+  bought
+
+  // Onderste rij van vijf staande panelen
+  // Paneel 1 van 8
+  sketch onder_1_schets on yz(-2565 mm) {
+    strook = polygon([[-50 mm, 5646.5 mm], [1300 mm, 6701.2 mm], [1300 mm, 6741.2 mm], [-50 mm, 5686.5 mm]])
+  }
+  onder_1 = extrude(onder_1_schets, 1020 mm)
+  // Paneel 2 van 8
+  sketch onder_2_schets on yz(-1515 mm) {
+    strook = polygon([[-50 mm, 5646.5 mm], [1300 mm, 6701.2 mm], [1300 mm, 6741.2 mm], [-50 mm, 5686.5 mm]])
+  }
+  onder_2 = extrude(onder_2_schets, 1020 mm)
+  // Paneel 3 van 8
+  sketch onder_3_schets on yz(-465 mm) {
+    strook = polygon([[-50 mm, 5646.5 mm], [1300 mm, 6701.2 mm], [1300 mm, 6741.2 mm], [-50 mm, 5686.5 mm]])
+  }
+  onder_3 = extrude(onder_3_schets, 1020 mm)
+  // Paneel 4 van 8
+  sketch onder_4_schets on yz(585 mm) {
+    strook = polygon([[-50 mm, 5646.5 mm], [1300 mm, 6701.2 mm], [1300 mm, 6741.2 mm], [-50 mm, 5686.5 mm]])
+  }
+  onder_4 = extrude(onder_4_schets, 1020 mm)
+  // Paneel 5 van 8
+  sketch onder_5_schets on yz(1635 mm) {
+    strook = polygon([[-50 mm, 5646.5 mm], [1300 mm, 6701.2 mm], [1300 mm, 6741.2 mm], [-50 mm, 5686.5 mm]])
+  }
+  onder_5 = extrude(onder_5_schets, 1020 mm)
+  // Paneel 6 van 8
+  sketch boven_1_schets on yz(-1835 mm) {
+    strook = polygon([[1380 mm, 6763.7 mm], [2170 mm, 7380.9 mm], [2170 mm, 7420.9 mm], [1380 mm, 6803.7 mm]])
+  }
+  boven_1 = extrude(boven_1_schets, 1700 mm)
+  // Paneel 7 van 8
+  sketch boven_2_schets on yz(-1835 mm) {
+    strook = polygon([[2210 mm, 7412.2 mm], [3000 mm, 8029.4 mm], [3000 mm, 8069.4 mm], [2210 mm, 7452.2 mm]])
+  }
+  boven_2 = extrude(boven_2_schets, 1700 mm)
+  // Paneel 8 van 8
+  sketch boven_3_schets on yz(-1835 mm) {
+    strook = polygon([[3040 mm, 8060.7 mm], [3830 mm, 8677.9 mm], [3830 mm, 8717.9 mm], [3040 mm, 8100.7 mm]])
+  }
+  boven_3 = extrude(boven_3_schets, 1700 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

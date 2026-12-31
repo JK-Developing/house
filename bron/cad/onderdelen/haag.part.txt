@@ -1,0 +1,19 @@
+partdown 3
+part "Klimplanten langs nummer 2" {
+  material "Beplanting" (density: 250 kg/m3)
+  color "#55703d"
+  made by "planting"
+
+  // rough: vorm van het groen is een indruk, de soort en maat verschillen per seizoen
+  groen = sculpt([ball([-2445 mm, 11950 mm, 1045 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2462 mm, 12695 mm, 1092 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2414 mm, 13440 mm, 969 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2464 mm, 14185 mm, 924 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2473 mm, 14930 mm, 1095 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2405 mm, 15675 mm, 1038 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2468 mm, 16420 mm, 1003 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2409 mm, 17165 mm, 1164 mm], d: [520 mm, 1120 mm, 1740 mm]), ball([-2429 mm, 17910 mm, 1031 mm], d: [520 mm, 1120 mm, 1740 mm]), raise(ball([-2439 mm, 14930 mm, 1017 mm], d: [1976 mm, 14960 mm, 6902 mm]), by: 80 mm, rough: 170 mm)], blend: 120 mm, detail: 60 mm)
+  // Begint op de grond
+  grens_1 = cut(below: xy(22 mm))
+  // Blijft binnen de schutting
+  grens_2 = cut(below: yz(-2743 mm))
+  // Stopt bij de berging
+  grens_3 = cut(below: xz(-18340 mm))
+  // Begint na het terras
+  grens_4 = cut(above: xz(-11610 mm))
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

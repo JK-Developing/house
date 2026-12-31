@@ -1,0 +1,21 @@
+partdown 3
+part "Kasten boven de slaapkamerramen" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#efefea"
+  made by fold
+
+  // Rolluik van slaapkamer 1 en strook boven het badkamerraam
+  sketch voor_schets on xz(306 mm) {
+    rolluik = rect(1240 mm, 115 mm, center: [635 mm, 5157.5 mm])
+    strook = rect(570 mm, 200 mm, center: [-1830 mm, 5050 mm])
+  }
+  voor = extrude(voor_schets, 134 mm)
+  // Witte stroken tot aan de goot
+  sketch achter_schets on xz(-8740 mm) {
+    links = rect(1260 mm, 165 mm, center: [-1385 mm, 5132.5 mm])
+    rechts = rect(1320 mm, 165 mm, center: [855 mm, 5132.5 mm])
+  }
+  achter = extrude(achter_schets, 50 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Binnenwanden begane grond" {
+  material "Kalkzandsteen" (density: 1750 kg/m3)
+  color "#f0eee9"
+  made by "bricklaying"
+
+  // Hal, toilet, trapkast en keukenwand
+  sketch wanden_schets on xy(0) {
+    vlak_1 = rect(950 mm, 90 mm, center: [-2110 mm, 4165 mm])
+    vlak_2 = rect(90 mm, 1100 mm, center: [-1680 mm, 3570 mm])
+    vlak_3 = rect(1500 mm, 90 mm, center: [-975 mm, 2975 mm])
+    vlak_4 = rect(90 mm, 2930 mm, center: [-270 mm, 1465 mm])
+    vlak_5 = rect(90 mm, 2030 mm, center: [-1660 mm, 1015 mm])
+    vlak_6 = rect(880 mm, 100 mm, center: [-2145 mm, 1980 mm])
+    vlak_7 = rect(880 mm, 80 mm, center: [-2145 mm, 1310 mm])
+    vlak_8 = rect(370 mm, 280 mm, center: [-500 mm, 1890 mm])
+    vlak_9 = rect(60 mm, 900 mm, center: [-675 mm, 2480 mm])
+  }
+  wanden = extrude(wanden_schets, 2500 mm)
+  // Deur van de trapkast
+  sketch deur_trapkast_schets on yz(-1625 mm) {
+    opening_1 = rect(800 mm, 2100 mm, center: [3600 mm, 1050 mm])
+  }
+  deur_trapkast = cut(deur_trapkast_schets, depth: 110 mm)
+  // Deur van het toilet
+  sketch deur_toilet_schets on yz(-1605 mm) {
+    opening_1 = rect(850 mm, 2100 mm, center: [665 mm, 1050 mm])
+  }
+  deur_toilet = cut(deur_toilet_schets, depth: 110 mm)
+  // Kast met cv-ketel
+  sketch deur_kast_schets on yz(-635 mm) {
+    opening_1 = rect(750 mm, 2100 mm, center: [2475 mm, 1050 mm])
+  }
+  deur_kast = cut(deur_kast_schets, depth: 80 mm)
+  // Van de hal naar de woonkamer
+  sketch deur_woonkamer_schets on xz(-2920 mm) {
+    opening_1 = rect(830 mm, 2100 mm, center: [-1150 mm, 1050 mm])
+  }
+  deur_woonkamer = cut(deur_woonkamer_schets, depth: 110 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

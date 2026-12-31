@@ -1,0 +1,13 @@
+partdown 3
+part "Struik in de voortuin" {
+  material "Beplanting" (density: 250 kg/m3)
+  color "#6d8440"
+  made by "planting"
+
+  // rough: vorm van het groen is een indruk, de soort en maat verschillen per seizoen
+  groen = sculpt([ball([-105 mm, -2720 mm, 850 mm], d: [1040 mm, 840 mm, 1300 mm]), ball([-35 mm, -2700 mm, 1250 mm], d: [800 mm, 720 mm, 840 mm]), raise(ball([-105 mm, -2720 mm, 835 mm], d: [2880 mm, 2480 mm, 5810 mm]), by: 70 mm, rough: 170 mm)], blend: 120 mm, detail: 40 mm)
+  // Groeit over de rand van de bak
+  grens_1 = cut(below: xy(324 mm))
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

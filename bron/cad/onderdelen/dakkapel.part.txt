@@ -1,0 +1,32 @@
+partdown 3
+part "Dakkapel" {
+  material "Kunststof bekleding op hout" (density: 600 kg/m3)
+  color "#ecece8"
+  made by saw
+
+  // Zijwang
+  sketch wang_links_schets on yz(-2335 mm) {
+    wang = polygon([[4770 mm, 8250 mm], [7720 mm, 8250 mm], [7720 mm, 5921.8 mm], [4770 mm, 8226.6 mm]])
+  }
+  wang_links = extrude(wang_links_schets, 120 mm)
+  // Zijwang
+  sketch wang_rechts_schets on yz(2175 mm) {
+    wang = polygon([[4770 mm, 8250 mm], [7720 mm, 8250 mm], [7720 mm, 5921.8 mm], [4770 mm, 8226.6 mm]])
+  }
+  wang_rechts = extrude(wang_rechts_schets, 120 mm)
+  // Voorkant met twee raampartijen
+  sketch front_schets on xz(-7720 mm) {
+    vlak = rect(4390 mm, 2748 mm, center: [-20 mm, 6876 mm])
+    opening_1 = rect(1350 mm, 1700 mm, center: [-1410 mm, 7200 mm])
+    opening_2 = rect(2560 mm, 1700 mm, center: [755 mm, 7200 mm])
+    front = vlak - opening_1 - opening_2
+  }
+  front = extrude(front_schets, 100 mm)
+  // Plat dak met witte boeiranden
+  sketch kap_schets on xy(8250 mm) {
+    vlak_1 = rect(4830 mm, 3180 mm, center: [-20 mm, 6360 mm])
+  }
+  kap = extrude(kap_schets, 250 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

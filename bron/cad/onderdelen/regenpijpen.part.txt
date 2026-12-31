@@ -1,0 +1,19 @@
+partdown 3
+part "Regenpijpen" {
+  material "Zink" (density: 7100 kg/m3)
+  color "#b9bbbb"
+  made by "sheet metal work"
+
+  // Ronde pijp op de grens met nummer 6
+  sketch voor_schets on xy(-80 mm) {
+    pijp = circle(d: 80 mm, center: [2835 mm, -360 mm])
+  }
+  voor = extrude(voor_schets, 5030 mm)
+  // Ronde pijp op de grens met nummer 6
+  sketch achter_schets on xy(-80 mm) {
+    pijp = circle(d: 80 mm, center: [2835 mm, 8745 mm])
+  }
+  achter = extrude(achter_schets, 5030 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

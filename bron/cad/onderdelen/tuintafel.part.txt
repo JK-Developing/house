@@ -1,0 +1,22 @@
+partdown 3
+part "Tuintafel" {
+  material "Hout op aluminium" (density: 700 kg/m3)
+  color "#a39c90"
+  made by saw
+
+  // Tafelblad
+  sketch blad_schets on xy(640 mm) {
+    vlak_1 = rect(850 mm, 1800 mm, center: [-1410 mm, 10250 mm])
+  }
+  blad = extrude(blad_schets, 40 mm)
+  // Vier poten
+  sketch poten_schets on xy(-80 mm) {
+    vlak_1 = rect(80 mm, 80 mm, center: [-1775 mm, 9410 mm])
+    vlak_2 = rect(80 mm, 80 mm, center: [-1045 mm, 9410 mm])
+    vlak_3 = rect(80 mm, 80 mm, center: [-1775 mm, 11090 mm])
+    vlak_4 = rect(80 mm, 80 mm, center: [-1045 mm, 11090 mm])
+  }
+  poten = extrude(poten_schets, 720 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

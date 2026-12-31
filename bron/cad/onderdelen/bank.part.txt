@@ -1,0 +1,29 @@
+partdown 3
+part "Bank bij de voordeur" {
+  material "Touw op aluminium" (density: 300 kg/m3)
+  color "#4a4e54"
+  made by weld
+
+  // Onderstel van de bank
+  sketch zitting_schets on xy(180 mm) {
+    vlak_1 = rect(1700 mm, 750 mm, center: [915 mm, -775 mm])
+  }
+  zitting = extrude(zitting_schets, 80 mm)
+  // Rug en armleuningen
+  sketch leuning_schets on xy(260 mm) {
+    vlak_1 = rect(1700 mm, 50 mm, center: [915 mm, -415 mm])
+    vlak_2 = rect(50 mm, 710 mm, center: [90 mm, -795 mm])
+    vlak_3 = rect(50 mm, 710 mm, center: [1740 mm, -795 mm])
+  }
+  leuning = extrude(leuning_schets, 420 mm)
+  // Poten
+  sketch poten_schets on xy(-80 mm) {
+    vlak_1 = rect(50 mm, 50 mm, center: [100 mm, -1115 mm])
+    vlak_2 = rect(50 mm, 50 mm, center: [1730 mm, -1115 mm])
+    vlak_3 = rect(50 mm, 50 mm, center: [100 mm, -425 mm])
+    vlak_4 = rect(50 mm, 50 mm, center: [1730 mm, -425 mm])
+  }
+  poten = extrude(poten_schets, 260 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Gazon" {
+  material "Gras en aarde" (density: 1300 kg/m3)
+  color "#7c8f5c"
+  made by "planting"
+
+  // Gazon naast het pad
+  sketch gras_schets on xy(-300 mm) {
+    vlak_1 = rect(2630 mm, 5130 mm, center: [-700 mm, 14825 mm])
+  }
+  gras = extrude(gras_schets, 245 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

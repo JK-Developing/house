@@ -1,0 +1,45 @@
+partdown 3
+part "Tuinstoelen" {
+  material "Aluminium met doek" (density: 500 kg/m3)
+  color "#5b5a57"
+  made by weld
+
+  // Vier zittingen
+  sketch zitting_schets on xy(330 mm) {
+    vlak_1 = rect(460 mm, 480 mm, center: [-605 mm, 9800 mm])
+    vlak_2 = rect(460 mm, 480 mm, center: [-605 mm, 10700 mm])
+    vlak_3 = rect(460 mm, 480 mm, center: [-2215 mm, 9800 mm])
+    vlak_4 = rect(460 mm, 480 mm, center: [-2215 mm, 10700 mm])
+  }
+  zitting = extrude(zitting_schets, 40 mm)
+  // Hoge rugleuningen
+  sketch rug_schets on xy(370 mm) {
+    vlak_1 = rect(40 mm, 480 mm, center: [-395 mm, 9800 mm])
+    vlak_2 = rect(40 mm, 480 mm, center: [-395 mm, 10700 mm])
+    vlak_3 = rect(40 mm, 480 mm, center: [-2425 mm, 9800 mm])
+    vlak_4 = rect(40 mm, 480 mm, center: [-2425 mm, 10700 mm])
+  }
+  rug = extrude(rug_schets, 670 mm)
+  // Poten
+  sketch poten_schets on xy(-80 mm) {
+    vlak_1 = rect(35 mm, 35 mm, center: [-812.5 mm, 9582.5 mm])
+    vlak_2 = rect(35 mm, 35 mm, center: [-812.5 mm, 10017.5 mm])
+    vlak_3 = rect(35 mm, 35 mm, center: [-397.5 mm, 9582.5 mm])
+    vlak_4 = rect(35 mm, 35 mm, center: [-397.5 mm, 10017.5 mm])
+    vlak_5 = rect(35 mm, 35 mm, center: [-812.5 mm, 10482.5 mm])
+    vlak_6 = rect(35 mm, 35 mm, center: [-812.5 mm, 10917.5 mm])
+    vlak_7 = rect(35 mm, 35 mm, center: [-397.5 mm, 10482.5 mm])
+    vlak_8 = rect(35 mm, 35 mm, center: [-397.5 mm, 10917.5 mm])
+    vlak_9 = rect(35 mm, 35 mm, center: [-2422.5 mm, 9582.5 mm])
+    vlak_10 = rect(35 mm, 35 mm, center: [-2422.5 mm, 10017.5 mm])
+    vlak_11 = rect(35 mm, 35 mm, center: [-2007.5 mm, 9582.5 mm])
+    vlak_12 = rect(35 mm, 35 mm, center: [-2007.5 mm, 10017.5 mm])
+    vlak_13 = rect(35 mm, 35 mm, center: [-2422.5 mm, 10482.5 mm])
+    vlak_14 = rect(35 mm, 35 mm, center: [-2422.5 mm, 10917.5 mm])
+    vlak_15 = rect(35 mm, 35 mm, center: [-2007.5 mm, 10482.5 mm])
+    vlak_16 = rect(35 mm, 35 mm, center: [-2007.5 mm, 10917.5 mm])
+  }
+  poten = extrude(poten_schets, 410 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

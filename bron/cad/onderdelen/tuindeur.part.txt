@@ -1,0 +1,14 @@
+partdown 3
+part "Tuindeur" {
+  material "Hardhout, blauw geschilderd" (density: 700 kg/m3)
+  color "#2f55a0"
+  made by saw then "wood joinery"
+
+  // Blauwe deur met een grote ruit
+  sketch raamwerk_schets on xz(-8620 mm) {
+    raamwerk = rect(760 mm, 2140 mm, center: [1175 mm, 1160 mm]) - rect(570 mm, 1950 mm, center: [1175 mm, 1160 mm])
+  }
+  raamwerk = extrude(raamwerk_schets, 60 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

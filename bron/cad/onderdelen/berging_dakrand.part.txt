@@ -1,0 +1,14 @@
+partdown 3
+part "Dakrand berging" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#eeeeea"
+  made by fold
+
+  // Plat dak met witte rand
+  sketch dak_schets on xy(2280 mm) {
+    vlak_1 = rect(2390 mm, 4299 mm, center: [-1630 mm, 20454.5 mm])
+  }
+  dak = extrude(dak_schets, 160 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
