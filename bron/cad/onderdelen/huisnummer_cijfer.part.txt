@@ -1,0 +1,14 @@
+partdown 3
+part "Cijfer 4" {
+  material "Emaille" (density: 2500 kg/m3)
+  color "#2a2d31"
+  made by engrave
+
+  // Het cijfer op het bordje
+  sketch cijfer_schets on xz(314 mm) {
+    cijfer = text("4", height: 120 mm, font: bold, at: [-1715 mm, 1600 mm], align: center)
+  }
+  cijfer = extrude(cijfer_schets, 4 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

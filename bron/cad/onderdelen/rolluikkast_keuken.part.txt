@@ -1,0 +1,20 @@
+partdown 3
+part "Kasten boven de ramen" {
+  material "Aluminium, wit gelakt" (density: 2700 kg/m3)
+  color "#efefea"
+  made by fold
+
+  // Screen boven het keukenraam
+  sketch voor_schets on xz(300 mm) {
+    kast = rect(1290 mm, 170 mm, center: [1120 mm, 2335 mm])
+  }
+  voor = extrude(voor_schets, 120 mm)
+  // Witte banden aan de tuinkant
+  sketch achter_schets on xz(-8780 mm) {
+    raam = rect(2330 mm, 140 mm, center: [-850 mm, 2370 mm])
+    deur = rect(1000 mm, 140 mm, center: [1175 mm, 2370 mm])
+  }
+  achter = extrude(achter_schets, 90 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

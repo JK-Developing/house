@@ -1,0 +1,41 @@
+partdown 3
+part "Schutting" {
+  material "Vurenhout" (density: 480 kg/m3)
+  color "#9a8f80"
+  made by saw then "wood joinery"
+
+  // Schutting met nummer 6
+  sketch rechts_schets on xy(-60 mm) {
+    plank = rect(22 mm, 128 mm, center: [2731 mm, 8760 mm])
+    planken = repeat(plank, at: row(from: [0, 0], to: [0, 13650 mm], count: 92))
+    achter = rect(22 mm, 13910 mm, center: [2753 mm, 15645 mm])
+    scherm = planken + achter
+  }
+  rechts = extrude(rechts_schets, 1780 mm)
+  // Schutting met nummer 2
+  sketch links_schets on xy(-60 mm) {
+    plank = rect(22 mm, 128 mm, center: [-2784 mm, 11670 mm])
+    planken = repeat(plank, at: row(from: [0, 0], to: [0, 6600 mm], count: 45))
+    achter = rect(22 mm, 6760 mm, center: [-2762 mm, 14980 mm])
+    scherm = planken + achter
+  }
+  links = extrude(links_schets, 1780 mm)
+  // Schutting achter in de tuin
+  sketch achter_schets on xy(-60 mm) {
+    plank = rect(128 mm, 22 mm, center: [685 mm, 22616 mm])
+    planken = repeat(plank, at: row(from: [0, 0], to: [1950 mm, 0], count: 14))
+    achter = rect(2100 mm, 22 mm, center: [1665 mm, 22638 mm])
+    scherm = planken + achter
+  }
+  achter = extrude(achter_schets, 1780 mm)
+  // Poort naar de achterom
+  sketch poort_schets on xy(-60 mm) {
+    plank = rect(128 mm, 22 mm, center: [-315 mm, 22616 mm])
+    planken = repeat(plank, at: row(from: [0, 0], to: [750 mm, 0], count: 6))
+    achter = rect(900 mm, 22 mm, center: [65 mm, 22638 mm])
+    scherm = planken + achter
+  }
+  poort = extrude(poort_schets, 1710 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Deurbeslag" {
+  material "304 stainless" (density: 8000 kg/m3)
+  color "#c9c9c5"
+  made by stamp
+
+  // Brievenbus
+  sketch brievenbus_schets on xz(225 mm) {
+    klep = rect(250 mm, 60 mm, center: [-1060 mm, 1030 mm])
+  }
+  brievenbus = extrude(brievenbus_schets, 12 mm)
+  // Deurkruk op schild
+  sketch kruk_schets on xz(225 mm) {
+    schild = rect(45 mm, 220 mm, center: [-717.5 mm, 1090 mm])
+    kruk = rect(150 mm, 20 mm, center: [-770 mm, 1090 mm])
+  }
+  kruk = extrude(kruk_schets, 25 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

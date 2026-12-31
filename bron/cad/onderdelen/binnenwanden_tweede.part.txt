@@ -1,0 +1,27 @@
+partdown 3
+part "Binnenwanden tweede verdieping" {
+  material "Houtskelet met gips" (density: 400 kg/m3)
+  color "#f0eee9"
+  made by saw
+
+  // Wand tussen overloop en slaapkamers
+  sketch overloopwand_schets on yz(-685 mm) {
+    wand = polygon([[1580 mm, 5500 mm], [7620 mm, 5500 mm], [7620 mm, 8220 mm], [3621 mm, 8220 mm], [1580 mm, 6625 mm]])
+    deur_1 = rect(850 mm, 2100 mm, center: [4045 mm, 6550 mm])
+    deur_2 = rect(850 mm, 2100 mm, center: [5155 mm, 6550 mm])
+    vlak = wand - deur_1 - deur_2
+  }
+  overloopwand = extrude(overloopwand_schets, 90 mm)
+  // Wand tussen slaapkamer 4 en 5
+  sketch tussenwand_schets on xy(5500 mm) {
+    vlak_1 = rect(3180 mm, 90 mm, center: [995 mm, 4595 mm])
+  }
+  tussenwand = extrude(tussenwand_schets, 2720 mm)
+  // Knieschot met bergruimte
+  sketch knieschot_schets on yz(-2585 mm) {
+    schot = polygon([[1500 mm, 5500 mm], [1580 mm, 5500 mm], [1580 mm, 6625 mm], [1500 mm, 6562.5 mm]])
+  }
+  knieschot = extrude(knieschot_schets, 5170 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

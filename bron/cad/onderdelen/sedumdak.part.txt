@@ -1,0 +1,14 @@
+partdown 3
+part "Sedumdak" {
+  material "Sedum en substraat" (density: 900 kg/m3)
+  color "#83874f"
+  made by "planting"
+
+  // Begroeid dak
+  sketch sedum_schets on xy(2440 mm) {
+    vlak_1 = rect(2230 mm, 4139 mm, center: [-1630 mm, 20454.5 mm])
+  }
+  sedum = extrude(sedum_schets, 50 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Raamdorpels eerste verdieping" {
+  material "Keramiek" (density: 2000 kg/m3)
+  color "#6b4b42"
+  made by "bricklaying"
+
+  // Schuine rand onder de ramen
+  sketch voor_schets on xz(306 mm) {
+    dorpel_1 = rect(590 mm, 65 mm, center: [-1830 mm, 4162.5 mm])
+    dorpel_2 = rect(1200 mm, 65 mm, center: [635 mm, 3612.5 mm])
+  }
+  voor = extrude(voor_schets, 39 mm)
+  // Dorpels aan de tuinkant
+  sketch achter_schets on xz(-8730 mm) {
+    dorpel_1 = rect(1240 mm, 65 mm, center: [-1385 mm, 3562.5 mm])
+    dorpel_2 = rect(1300 mm, 65 mm, center: [855 mm, 3562.5 mm])
+  }
+  achter = extrude(achter_schets, 40 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

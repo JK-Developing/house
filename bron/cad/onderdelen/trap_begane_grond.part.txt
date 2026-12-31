@@ -1,0 +1,14 @@
+partdown 3
+part "Trap naar de eerste verdieping" {
+  material "Hout" (density: 650 kg/m3)
+  color "#5a5b5e"
+  made by saw then "wood joinery"
+
+  // Dertien treden naar de volgende verdieping
+  sketch treden_schets on yz(-2585 mm) {
+    loop = polygon([[2050 mm, 0], [2050 mm, 211.5 mm], [2200 mm, 211.5 mm], [2200 mm, 423.1 mm], [2350 mm, 423.1 mm], [2350 mm, 634.6 mm], [2500 mm, 634.6 mm], [2500 mm, 846.2 mm], [2650 mm, 846.2 mm], [2650 mm, 1057.7 mm], [2800 mm, 1057.7 mm], [2800 mm, 1269.2 mm], [2950 mm, 1269.2 mm], [2950 mm, 1480.8 mm], [3100 mm, 1480.8 mm], [3100 mm, 1692.3 mm], [3250 mm, 1692.3 mm], [3250 mm, 1903.8 mm], [3400 mm, 1903.8 mm], [3400 mm, 2115.4 mm], [3550 mm, 2115.4 mm], [3550 mm, 2326.9 mm], [3700 mm, 2326.9 mm], [3700 mm, 2538.5 mm], [3850 mm, 2538.5 mm], [3850 mm, 2750 mm], [4000 mm, 2750 mm], [4000 mm, 2450 mm], [2260 mm, 0]])
+  }
+  treden = extrude(treden_schets, 820 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

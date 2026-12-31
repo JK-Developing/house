@@ -88,7 +88,7 @@ new ResizeObserver(vraag).observe(doek);
 const script=s=>new Promise((j,n)=>{const e=document.createElement('script');e.src=s;e.onload=j;e.onerror=n;document.body.append(e);});
 let geladen=false;
 new IntersectionObserver(async([e])=>{zicht=e.isIntersecting;if(!zicht)return;if(geladen)return vraag();geladen=true;
-  try{await script('assets/viewer.js?v=2');const model=await window.Huis.laad('assets/model.bin.gz?v=2');H=new window.Huis(doek,{model});laden.hidden=true;window.huis={H,zet,stapIn,kies};zetLabels();cam.y=-1.1;naar(t=>{cam.y=-1.1+.48*t;},1800);}
+  try{await script('assets/viewer.js?v=3');const model=await window.Huis.laad('assets/model.bin.gz?v=2');H=new window.Huis(doek,{model});laden.hidden=true;window.huis={H,zet,stapIn,kies};zetLabels();cam.y=-1.1;naar(t=>{cam.y=-1.1+.48*t;},1800);}
   catch(x){console.error(x);laden.textContent='Het 3D-model werkt niet in deze browser. Bekijk hieronder de video en de foto\'s.';$$('.lagen button,.bediening button').forEach(b=>b.disabled=true);}
 },{rootMargin:'300px'}).observe(V);
 })();

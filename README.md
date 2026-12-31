@@ -20,8 +20,14 @@ Openbaar maken kan onder **Settings**, **General**, **Danger Zone**, **Change re
 | Foto's, volgorde, omschrijvingen, teksten per kamer | `assets/gegevens.js` |
 | Kleuren en vormgeving | `assets/stijl.css` |
 | 3D-model (maten, meubels, kleuren) | `bron/bouw-model.mjs`, daarna `node bron/bouw-model.mjs` |
+| Bouwmodel "Haal het huis uit elkaar" | onderdelen in `bron/cad`, daarna `node bron/bouw-bouwmodel.mjs` (duurt ongeveer een minuut) |
 
 De prijs staat ook in `<meta name="description">` boven in `index.html` en in het slot van de video.
+
+### Bouwmodel
+
+Het bouwmodel is gemaakt in 3D Builds. In `bron/cad/onderdelen` staat de beschrijving van elk onderdeel, in `bron/cad/stl` de vorm en in `bron/cad/onderdelen.json` de naam, het materiaal, de kleur en de laag.
+De teksten, aanzichten en bediening staan in `index.html` en `assets/bouwmodel.js`.
 
 ### Foto's
 

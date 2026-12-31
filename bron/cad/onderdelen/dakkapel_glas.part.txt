@@ -1,0 +1,18 @@
+partdown 3
+part "Glas dakkapel" {
+  material "Glas" (density: 2500 kg/m3)
+  color "#9fb9c6"
+  made by "glass cutting"
+
+  // Vijf ruiten
+  sketch ruiten_schets on xz(-7692 mm) {
+    ruit_1 = rect(485 mm, 1450 mm, center: [-1717.5 mm, 7200 mm])
+    ruit_2 = rect(445 mm, 1450 mm, center: [-177.5 mm, 7200 mm])
+    ruit_3 = rect(455 mm, 1450 mm, center: [1682.5 mm, 7200 mm])
+    ruit_4 = rect(545 mm, 1560 mm, center: [-1077.5 mm, 7200 mm])
+    ruit_5 = rect(1160 mm, 1560 mm, center: [750 mm, 7200 mm])
+  }
+  ruiten = extrude(ruiten_schets, 24 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

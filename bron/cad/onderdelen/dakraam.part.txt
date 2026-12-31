@@ -1,0 +1,29 @@
+partdown 3
+part "Dakraam" {
+  material "Hout met aluminium" (density: 900 kg/m3)
+  color "#7e8184"
+  made by saw
+
+  // Rand van het dakraam in slaapkamer 5
+  sketch rand_1_schets on yz(455 mm) {
+    strook = polygon([[1970 mm, 6929.7 mm], [2910 mm, 7664.1 mm], [2910 mm, 7974.1 mm], [1970 mm, 7239.7 mm]])
+  }
+  rand_1 = extrude(rand_1_schets, 80 mm)
+  // Rand van het dakraam in slaapkamer 5
+  sketch rand_2_schets on yz(1355 mm) {
+    strook = polygon([[1970 mm, 6929.7 mm], [2910 mm, 7664.1 mm], [2910 mm, 7974.1 mm], [1970 mm, 7239.7 mm]])
+  }
+  rand_2 = extrude(rand_2_schets, 80 mm)
+  // Rand van het dakraam in slaapkamer 5
+  sketch rand_3_schets on yz(535 mm) {
+    strook = polygon([[1970 mm, 6929.7 mm], [2050 mm, 6992.2 mm], [2050 mm, 7302.2 mm], [1970 mm, 7239.7 mm]])
+  }
+  rand_3 = extrude(rand_3_schets, 820 mm)
+  // Rand van het dakraam in slaapkamer 5
+  sketch rand_4_schets on yz(535 mm) {
+    strook = polygon([[2830 mm, 7601.6 mm], [2910 mm, 7664.1 mm], [2910 mm, 7974.1 mm], [2830 mm, 7911.6 mm]])
+  }
+  rand_4 = extrude(rand_4_schets, 820 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

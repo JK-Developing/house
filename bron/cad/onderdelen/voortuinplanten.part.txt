@@ -1,0 +1,17 @@
+partdown 3
+part "Lage planten in de bak" {
+  material "Beplanting" (density: 250 kg/m3)
+  color "#7d8f55"
+  made by "planting"
+
+  // rough: vorm van het groen is een indruk, de soort en maat verschillen per seizoen
+  groen = sculpt([ball([835 mm, -2720 mm, 310 mm], d: [600 mm, 540 mm, 380 mm]), ball([1275 mm, -2680 mm, 310 mm], d: [600 mm, 540 mm, 300 mm]), ball([1715 mm, -2720 mm, 310 mm], d: [600 mm, 540 mm, 400 mm]), ball([2155 mm, -2680 mm, 310 mm], d: [600 mm, 540 mm, 480 mm]), raise(ball([1495 mm, -2700 mm, 275 mm], d: [4640 mm, 1960 mm, 2450 mm]), by: 50 mm, rough: 170 mm)], blend: 120 mm, detail: 40 mm)
+  // Begint op de grond
+  grens_1 = cut(below: xy(232 mm))
+  // Blijft binnen de bak
+  grens_2 = cut(above: xz(3045 mm))
+  // Blijft binnen de bak
+  grens_3 = cut(below: xz(2405 mm))
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

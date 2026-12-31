@@ -1,0 +1,16 @@
+partdown 3
+part "Gemetselde sierband" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#96604f"
+  made by "bricklaying"
+
+  // Rode laag tussen de verdiepingen
+  sketch ring_schets on xy(2600 mm) {
+    buiten = rect(5770 mm, 8990 mm, center: [0, 4195 mm])
+    binnen = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+    muren = buiten - binnen
+  }
+  ring = extrude(ring_schets, 65 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

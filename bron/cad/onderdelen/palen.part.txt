@@ -1,0 +1,27 @@
+partdown 3
+part "Schuttingpalen" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#a5a29b"
+  made by cast
+
+  // Betonpalen aan de buitenkant en naast de poort
+  sketch palen_schets on xy(-300 mm) {
+    vlak_1 = rect(100 mm, 100 mm, center: [2814 mm, 8900 mm])
+    vlak_2 = rect(100 mm, 100 mm, center: [2814 mm, 10730 mm])
+    vlak_3 = rect(100 mm, 100 mm, center: [2814 mm, 12560 mm])
+    vlak_4 = rect(100 mm, 100 mm, center: [2814 mm, 14390 mm])
+    vlak_5 = rect(100 mm, 100 mm, center: [2814 mm, 16220 mm])
+    vlak_6 = rect(100 mm, 100 mm, center: [2814 mm, 18050 mm])
+    vlak_7 = rect(100 mm, 100 mm, center: [2814 mm, 19880 mm])
+    vlak_8 = rect(100 mm, 100 mm, center: [2814 mm, 21710 mm])
+    vlak_9 = rect(100 mm, 100 mm, center: [-2845 mm, 11750 mm])
+    vlak_10 = rect(100 mm, 100 mm, center: [-2845 mm, 13580 mm])
+    vlak_11 = rect(100 mm, 100 mm, center: [-2845 mm, 15410 mm])
+    vlak_12 = rect(100 mm, 100 mm, center: [-2845 mm, 17240 mm])
+    vlak_13 = rect(110 mm, 100 mm, center: [-440 mm, 22655 mm])
+    vlak_14 = rect(100 mm, 100 mm, center: [565 mm, 22655 mm])
+  }
+  palen = extrude(palen_schets, 2100 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

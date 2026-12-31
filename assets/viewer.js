@@ -32,6 +32,8 @@ vec3 kleur(vec3 b,int m,vec3 N){
   if(m==10){ return b*(.8+.35*ns(u*vec2(.6,2.2))); }
   if(m==11){ vec2 q=u/vec2(.21,.105); q.x+=.5*mod(floor(q.y),2.); b*=.86+.26*h1(floor(q))*ver+.1*(1.-ver); return b*(1.-.35*max(lijn(q.x,.04),lijn(q.y,.07))); }
   if(m==12){ return b*(.6+.45*ns(u*9.+w.y*3.)+.35*ns(u*27.)); }
+  if(m==13){ float x=fract(w.x/.24); return b*(.74+.42*sin(x*3.1416))*(.92+.16*h1(vec2(floor(w.x/.24),floor(w.y/.195)))); }
+  if(m==14){ return b*(.88+.14*ns(u*3.)+.1*ns(u*23.)); }
   return b; }
 float schaduw(vec3 N){ vec3 q=sp.xyz/sp.w*.5+.5; if(any(lessThan(q,vec3(0)))||any(greaterThan(q,vec3(1)))) return 1.;
   float s=0.; float t=1./float(textureSize(SMAP,0).x); for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++) s+=texture(SMAP,vec3(q.xy+vec2(i,j)*t*1.1,q.z-.0004)); return s/9.; }
@@ -117,6 +119,6 @@ class Huis{
 Huis.laad=async url=>{const a=await fetch(url);if(!a.ok)throw new Error('model '+a.status);let b=await a.arrayBuffer();const k=new Uint8Array(b,0,2);
   if(k[0]===31&&k[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));let o=4+n;
-  const v=new Uint8Array(b,o,h.punten);o+=h.punten;const i=new Uint8Array(b,o,h.index);o+=h.index;return{v,i,glas:new Uint8Array(b,o,h.glas),ber:h.ber,gb:h.gb};};
+  const v=new Uint8Array(b,o,h.punten);o+=h.punten;const i=new Uint8Array(b,o,h.index);o+=h.index;return{v,i,glas:new Uint8Array(b,o,h.glas),ber:h.ber,gb:h.gb,delen:h.delen};};
 window.Huis=Huis;
 })();

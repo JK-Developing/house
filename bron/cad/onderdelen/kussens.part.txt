@@ -1,0 +1,21 @@
+partdown 3
+part "Kussens" {
+  material "Schuim en stof" (density: 60 kg/m3)
+  color "#cfcabf"
+  made by sew
+
+  // Zitkussen
+  sketch zit_schets on xy(262 mm) {
+    vlak_1 = rect(1580 mm, 690 mm, center: [915 mm, -795 mm])
+  }
+  zit = extrude(zit_schets, 138 mm)
+  // Rugkussens
+  sketch rug_schets on xy(402 mm) {
+    vlak_1 = rect(770 mm, 170 mm, center: [520 mm, -535 mm])
+    vlak_2 = rect(770 mm, 170 mm, center: [1310 mm, -535 mm])
+  }
+  rug = extrude(rug_schets, 398 mm)
+  zacht = fillet(edges(rug.top, rug.sides), 40 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

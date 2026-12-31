@@ -1,0 +1,28 @@
+partdown 3
+part "Gevel begane grond" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#b8937f"
+  made by "bricklaying"
+
+  // Buitenmuren van de begane grond
+  sketch ring_schets on xy(300 mm) {
+    buiten = rect(5770 mm, 8990 mm, center: [0, 4195 mm])
+    binnen = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+    muren = buiten - binnen
+  }
+  ring = extrude(ring_schets, 2300 mm)
+  // Voordeur met zijlicht en keukenraam
+  sketch voorzijde_schets on xz(400 mm) {
+    opening_1 = rect(1200 mm, 2280 mm, center: [-935 mm, 1160 mm])
+    opening_2 = rect(1190 mm, 1300 mm, center: [1120 mm, 1600 mm])
+  }
+  voorzijde = cut(voorzijde_schets, depth: 460 mm)
+  // Woonkamerraam en tuindeur
+  sketch achterzijde_schets on xz(-8330 mm) {
+    opening_1 = rect(2230 mm, 1750 mm, center: [-850 mm, 1425 mm])
+    opening_2 = rect(900 mm, 2280 mm, center: [1175 mm, 1160 mm])
+  }
+  achterzijde = cut(achterzijde_schets, depth: 470 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

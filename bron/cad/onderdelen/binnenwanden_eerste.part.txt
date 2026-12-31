@@ -1,0 +1,35 @@
+partdown 3
+part "Binnenwanden eerste verdieping" {
+  material "Kalkzandsteen" (density: 1750 kg/m3)
+  color "#f0eee9"
+  made by "bricklaying"
+
+  // Drie slaapkamers en de badkamer
+  sketch wanden_schets on xy(2750 mm) {
+    vlak_1 = rect(90 mm, 6590 mm, center: [-610 mm, 5095 mm])
+    vlak_2 = rect(1930 mm, 100 mm, center: [-1620 mm, 5310 mm])
+    vlak_3 = rect(3150 mm, 90 mm, center: [1010 mm, 3625 mm])
+    vlak_4 = rect(2580 mm, 90 mm, center: [-1295 mm, 1755 mm])
+    vlak_5 = rect(100 mm, 1710 mm, center: [-55 mm, 855 mm])
+    vlak_6 = rect(110 mm, 640 mm, center: [-260 mm, 3990 mm])
+  }
+  wanden = extrude(wanden_schets, 2500 mm)
+  // Deuren van slaapkamer 1 en 2
+  sketch deuren_slaap_schets on yz(-555 mm) {
+    opening_1 = rect(840 mm, 2100 mm, center: [2510 mm, 3800 mm])
+    opening_2 = rect(860 mm, 2100 mm, center: [4790 mm, 3800 mm])
+  }
+  deuren_slaap = cut(deuren_slaap_schets, depth: 110 mm)
+  // Deur van slaapkamer 3
+  sketch deur_werk_schets on xz(-5250 mm) {
+    opening_1 = rect(810 mm, 2100 mm, center: [-1110 mm, 3800 mm])
+  }
+  deur_werk = cut(deur_werk_schets, depth: 120 mm)
+  // Deur van de badkamer
+  sketch deur_bad_schets on xz(-1700 mm) {
+    opening_1 = rect(860 mm, 2100 mm, center: [-1175 mm, 3800 mm])
+  }
+  deur_bad = cut(deur_bad_schets, depth: 110 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

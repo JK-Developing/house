@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://jk-developing.github.io/house/assets/beeld/delen.jpg">
 <meta name="theme-color" content="#2a4f94">
 <link rel="icon" href="assets/beeld/icoon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/stijl.css?v=3">
+<link rel="stylesheet" href="assets/stijl.css?v=4">
 </head>
 <body>
 <a class="spring" href="#inhoud">Naar de inhoud</a>
@@ -58,6 +58,26 @@
     </div>
   </div>
   <p class="kolom klein-tekst">De meubels geven een indruk en zijn geen onderdeel van de verkoop. Aan het model kunnen geen rechten worden ontleend.</p>
+</section>
+
+<section class="blok drie-d" id="bouwmodel">
+  <div class="kolom">
+    <h2>Haal het huis uit elkaar</h2>
+    <p class="intro">Dit tweede model laat zien hoe het huis is opgebouwd, van de fundering tot de nok. Schuif de verdiepingen omhoog en tik op een onderdeel om te zien wat het is.</p>
+  </div>
+  <div class="viewer" id="bouwviewer">
+    <div class="lagen" role="group" aria-label="Aanzicht">
+      <button data-zicht="straat" aria-pressed="true">Straatkant</button><button data-zicht="tuin">Tuinkant</button><button data-zicht="dak">Dak</button><button data-zicht="boven">Bovenaf</button><button data-zicht="deur">Voordeur</button>
+    </div>
+    <div class="podium">
+      <canvas id="bouwdoek" tabindex="0" aria-label="Bouwmodel van het huis. Draai met de pijltjestoetsen, zoom met plus en min."></canvas>
+      <p class="laden" id="bouwladen">Het bouwmodel wordt geladen…</p>
+      <div class="bediening"><button id="bouwin" aria-label="Inzoomen">+</button><button id="bouwuit" aria-label="Uitzoomen">−</button></div>
+      <p class="onderdeel" id="onderdeel" hidden aria-live="polite"></p>
+    </div>
+    <div class="schuif kolom"><label for="openen">Verdiepingen omhoog</label><input id="openen" type="range" min="0" max="100" value="0"></div>
+  </div>
+  <p class="kolom klein-tekst">Nagebouwd met de plattegronden en de foto's. De beplanting is een indruk. Aan het model kunnen geen rechten worden ontleend.</p>
 </section>
 
 <section class="blok" id="video">
@@ -137,6 +157,6 @@
 
 <dialog id="licht" aria-label="Foto"><img alt="" referrerpolicy="no-referrer"><p></p><button class="sluit" aria-label="Sluiten">×</button><button class="vorige" aria-label="Vorige foto">‹</button><button class="volgende" aria-label="Volgende foto">›</button></dialog>
 <noscript><p class="kolom">Zet JavaScript aan om de foto's en het 3D-model te zien.</p></noscript>
-<script src="assets/gegevens.js?v=1798145531684"></script><script src="assets/site.js?v=2"></script>
+<script src="assets/gegevens.js?v=1798145531684"></script><script src="assets/site.js?v=3"></script><script src="assets/bouwmodel.js?v=1"></script>
 </body>
 </html>

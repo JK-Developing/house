@@ -1,0 +1,24 @@
+partdown 3
+part "Vloer tweede verdieping" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#94897d"
+  made by cast
+
+  // Betonvloer met trapgat
+  sketch vloer_schets on xy(5250 mm) {
+    vlak_1 = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+  }
+  vloer = extrude(vloer_schets, 250 mm)
+  // Trapgat
+  sketch trapgat_schets on xy(5500 mm) {
+    gat = rect(860 mm, 1990 mm, center: [-2155 mm, 3025 mm])
+  }
+  trapgat = cut(trapgat_schets, depth: 250 mm)
+  // Alles boven de onderkant van het dak valt weg
+  sketch dakvlak_schets on yz {
+    boven = polygon([[-900 mm, 4687.4 mm], [4200 mm, 8672 mm], [9300 mm, 4687.4 mm], [9300 mm, 12000 mm], [-900 mm, 12000 mm]])
+  }
+  dakvlak = cut(dakvlak_schets)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

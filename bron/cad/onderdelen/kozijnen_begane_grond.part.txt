@@ -1,0 +1,25 @@
+partdown 3
+part "Kozijnen begane grond" {
+  material "Hardhout, wit geschilderd" (density: 700 kg/m3)
+  color "#f1f1ed"
+  made by saw then "wood joinery"
+
+  // Kozijnen aan de straatkant
+  sketch voor_schets on xz(160 mm) {
+    kader_1 = rect(1200 mm, 2280 mm, center: [-935 mm, 1160 mm]) - rect(1060 mm, 2140 mm, center: [-935 mm, 1160 mm])
+    stijl_1_1965 = rect(70 mm, 2160 mm, center: [-620 mm, 1160 mm])
+    kader_2 = rect(1190 mm, 1300 mm, center: [1120 mm, 1600 mm]) - rect(1050 mm, 1160 mm, center: [1120 mm, 1600 mm])
+    kozijn = kader_1 + stijl_1_1965 + kader_2
+  }
+  voor = extrude(voor_schets, 80 mm)
+  // Kozijnen aan de tuinkant
+  sketch achter_schets on xz(-8630 mm) {
+    kader_1 = rect(2230 mm, 1750 mm, center: [-850 mm, 1425 mm]) - rect(2090 mm, 1610 mm, center: [-850 mm, 1425 mm])
+    stijl_1_2230 = rect(70 mm, 1630 mm, center: [-355 mm, 1425 mm])
+    kader_2 = rect(900 mm, 2280 mm, center: [1175 mm, 1160 mm]) - rect(760 mm, 2140 mm, center: [1175 mm, 1160 mm])
+    kozijn = kader_1 + stijl_1_2230 + kader_2
+  }
+  achter = extrude(achter_schets, 80 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Kozijnen dakkapel" {
+  material "Kunststof" (density: 1400 kg/m3)
+  color "#f6f6f3"
+  made by mold
+
+  // Kunststof kozijnen uit 2019
+  sketch kozijn_schets on xz(-7710 mm) {
+    links = rect(1350 mm, 1700 mm, center: [-1410 mm, 7200 mm]) - rect(1210 mm, 1560 mm, center: [-1410 mm, 7200 mm])
+    rechts = rect(2560 mm, 1700 mm, center: [755 mm, 7200 mm]) - rect(2420 mm, 1560 mm, center: [755 mm, 7200 mm])
+    stijl_1 = rect(70 mm, 1580 mm, center: [-1385 mm, 7200 mm])
+    stijl_2 = rect(70 mm, 1580 mm, center: [135 mm, 7200 mm])
+    stijl_3 = rect(70 mm, 1580 mm, center: [1365 mm, 7200 mm])
+    kozijn = links + rechts + stijl_1 + stijl_2 + stijl_3
+  }
+  kozijn = extrude(kozijn_schets, 70 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

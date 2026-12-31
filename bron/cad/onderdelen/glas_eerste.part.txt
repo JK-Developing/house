@@ -1,0 +1,21 @@
+partdown 3
+part "Glas eerste verdieping" {
+  material "Glas" (density: 2500 kg/m3)
+  color "#9fb9c6"
+  made by "glass cutting"
+
+  // Ramen aan de straatkant
+  sketch voor_schets on xz(188 mm) {
+    ruit_1 = rect(370 mm, 610 mm, center: [-1830 mm, 4575 mm])
+    ruit_2 = rect(980 mm, 1310 mm, center: [635 mm, 4375 mm])
+  }
+  voor = extrude(voor_schets, 24 mm)
+  // Ramen aan de tuinkant
+  sketch achter_schets on xz(-8602 mm) {
+    ruit_1 = rect(1020 mm, 1310 mm, center: [-1385 mm, 4325 mm])
+    ruit_2 = rect(1080 mm, 1310 mm, center: [855 mm, 4325 mm])
+  }
+  achter = extrude(achter_schets, 24 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

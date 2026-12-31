@@ -1,0 +1,14 @@
+partdown 3
+part "Deur van de berging" {
+  material "Hardhout" (density: 700 kg/m3)
+  color "#3d4a57"
+  made by saw
+
+  // Donkere houten deur
+  sketch deur_schets on yz(-585 mm) {
+    blad = rect(850 mm, 2060 mm, center: [21175 mm, 950 mm])
+  }
+  deur = extrude(deur_schets, 45 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

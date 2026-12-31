@@ -1,0 +1,16 @@
+partdown 3
+part "Donkere draairamen dakkapel" {
+  material "Kunststof" (density: 1400 kg/m3)
+  color "#3a4250"
+  made by mold
+
+  // Draaikiepramen met donkere rand
+  sketch ramen_schets on xz(-7725 mm) {
+    raam_1 = rect(595 mm, 1560 mm, center: [-1717.5 mm, 7200 mm]) - rect(485 mm, 1450 mm, center: [-1717.5 mm, 7200 mm])
+    raam_2 = rect(555 mm, 1560 mm, center: [-177.5 mm, 7200 mm]) - rect(445 mm, 1450 mm, center: [-177.5 mm, 7200 mm])
+    raam_3 = rect(565 mm, 1560 mm, center: [1682.5 mm, 7200 mm]) - rect(455 mm, 1450 mm, center: [1682.5 mm, 7200 mm])
+  }
+  ramen = extrude(ramen_schets, 70 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

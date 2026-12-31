@@ -1,0 +1,20 @@
+partdown 3
+part "Voordeur" {
+  material "Hardhout, blauw geschilderd" (density: 700 kg/m3)
+  color "#3f629f"
+  made by saw then "wood joinery"
+
+  // Deurblad tussen kozijn en zijlicht
+  sketch blad_schets on xz(175 mm) {
+    blad = rect(810 mm, 2140 mm, center: [-1060 mm, 1160 mm])
+  }
+  blad = extrude(blad_schets, 50 mm)
+  // Groeven tussen de verticale delen
+  sketch groeven_schets on xz(225 mm) {
+    groef = rect(8 mm, 2140 mm, center: [-1365 mm, 1160 mm])
+    groeven = repeat(groef, at: row(from: [0, 0], to: [606 mm, 0], count: 7))
+  }
+  groeven = cut(groeven_schets, depth: 8 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

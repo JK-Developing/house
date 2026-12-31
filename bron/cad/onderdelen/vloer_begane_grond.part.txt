@@ -1,0 +1,14 @@
+partdown 3
+part "Vloer begane grond" {
+  material "PVC op dekvloer" (density: 1900 kg/m3)
+  color "#a39383"
+  made by cast
+
+  // Doorlopende vloer van keuken tot tuin
+  sketch vloer_schets on xy(-20 mm) {
+    vlak_1 = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+  }
+  vloer = extrude(vloer_schets, 20 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

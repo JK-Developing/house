@@ -1,0 +1,14 @@
+partdown 3
+part "Blauw raam in de keuken" {
+  material "Hardhout, blauw geschilderd" (density: 700 kg/m3)
+  color "#2f4f8f"
+  made by saw then "wood joinery"
+
+  // Draaiend raam in het witte kozijn
+  sketch raam_schets on xz(164 mm) {
+    raam = rect(1050 mm, 1160 mm, center: [1120 mm, 1600 mm]) - rect(930 mm, 1040 mm, center: [1120 mm, 1600 mm])
+  }
+  raam = extrude(raam_schets, 72 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Rode gevelstrook" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#a86f5b"
+  made by "bricklaying"
+
+  // Rodere stenen links van de voordeur
+  sketch strook_schets on xz(300 mm) {
+    vlak = rect(1350 mm, 2300 mm, center: [-2210 mm, 1450 mm])
+  }
+  strook = extrude(strook_schets, 6 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

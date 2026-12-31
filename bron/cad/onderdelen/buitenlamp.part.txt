@@ -1,0 +1,14 @@
+partdown 3
+part "Buitenlamp" {
+  material "304 stainless" (density: 8000 kg/m3)
+  color "#b4b7b8"
+  made by form
+
+  // Lamp rechts van de voordeur
+  sketch lamp_schets on xz(300 mm) {
+    lamp = rect(120 mm, 240 mm, center: [-45 mm, 2000 mm])
+  }
+  lamp = extrude(lamp_schets, 90 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

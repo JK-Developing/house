@@ -1,0 +1,14 @@
+partdown 3
+part "Ondergrond" {
+  material "Beton" (density: 2400 kg/m3)
+  color "#b9b6ae"
+  made by cast
+
+  // Vlakke bodem onder huis en tuin
+  sketch plaat_schets on xy(-420 mm) {
+    vlak_1 = rect(6070 mm, 26250 mm, center: [0, 9775 mm])
+  }
+  plaat = extrude(plaat_schets, 120 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Gemetselde plint" {
+  material "Baksteen" (density: 1800 kg/m3)
+  color "#8f5f50"
+  made by "bricklaying"
+
+  // Donkere stenen onderaan de gevel
+  sketch ring_schets on xy(-20 mm) {
+    buiten = rect(5770 mm, 8990 mm, center: [0, 4195 mm])
+    binnen = rect(5170 mm, 8390 mm, center: [0, 4195 mm])
+    muren = buiten - binnen
+  }
+  ring = extrude(ring_schets, 320 mm)
+  // Voordeur
+  sketch deur_voor_schets on xz(400 mm) {
+    opening_1 = rect(1200 mm, 380 mm, center: [-935 mm, 210 mm])
+  }
+  deur_voor = cut(deur_voor_schets, depth: 460 mm)
+  // Tuindeur
+  sketch deur_achter_schets on xz(-8330 mm) {
+    opening_1 = rect(900 mm, 380 mm, center: [1175 mm, 210 mm])
+  }
+  deur_achter = cut(deur_achter_schets, depth: 470 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

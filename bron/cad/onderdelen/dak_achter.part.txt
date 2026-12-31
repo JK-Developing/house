@@ -1,0 +1,24 @@
+partdown 3
+part "Dak aan de tuinkant" {
+  material "Betondakpan op dakelement" (density: 1200 kg/m3)
+  color "#4f5256"
+  made by "roof tiling"
+
+  // Dakvlak van 38 graden met achttien rijen pannen
+  sketch dakvlak_schets on yz(-2885 mm) {
+    doorsnede = polygon([[8690 mm, 5163.9 mm], [8690 mm, 5403.9 mm], [8440.6 mm, 5543.8 mm], [8440.6 mm, 5598.8 mm], [8191.1 mm, 5738.7 mm], [8191.1 mm, 5793.7 mm], [7941.7 mm, 5933.6 mm], [7941.7 mm, 5988.6 mm], [7692.2 mm, 6128.5 mm], [7692.2 mm, 6183.5 mm], [7442.8 mm, 6323.4 mm], [7442.8 mm, 6378.4 mm], [7193.3 mm, 6518.3 mm], [7193.3 mm, 6573.3 mm], [6943.9 mm, 6713.2 mm], [6943.9 mm, 6768.2 mm], [6694.4 mm, 6908.1 mm], [6694.4 mm, 6963.1 mm], [6445 mm, 7103 mm], [6445 mm, 7158 mm], [6195.6 mm, 7297.9 mm], [6195.6 mm, 7352.9 mm], [5946.1 mm, 7492.7 mm], [5946.1 mm, 7547.7 mm], [5696.7 mm, 7687.6 mm], [5696.7 mm, 7742.6 mm], [5447.2 mm, 7882.5 mm], [5447.2 mm, 7937.5 mm], [5197.8 mm, 8077.4 mm], [5197.8 mm, 8132.4 mm], [4948.3 mm, 8272.3 mm], [4948.3 mm, 8327.3 mm], [4698.9 mm, 8467.2 mm], [4698.9 mm, 8522.2 mm], [4449.4 mm, 8662.1 mm], [4449.4 mm, 8717.1 mm], [4200 mm, 8857 mm], [4200 mm, 8672 mm]])
+  }
+  dakvlak = extrude(dakvlak_schets, 5770 mm)
+  // Opening voor de dakkapel
+  sketch dakkapel_schets on xy(9500 mm) {
+    opening = rect(4630 mm, 2950 mm, center: [-20 mm, 6245 mm])
+  }
+  dakkapel = cut(dakkapel_schets)
+  // Ruimte voor de overstek van de dakkapel
+  sketch overstek_schets on xy(9500 mm) {
+    opening = rect(4830 mm, 630 mm, center: [-20 mm, 5085 mm])
+  }
+  overstek = cut(overstek_schets, depth: 1250 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

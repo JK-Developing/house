@@ -1,0 +1,14 @@
+partdown 3
+part "Huisnummer 4" {
+  material "Emaille" (density: 2500 kg/m3)
+  color "#f4f4f2"
+  made by mold
+
+  // Bordje links van de voordeur
+  sketch bord_schets on xz(306 mm) {
+    bord = rect(160 mm, 200 mm, center: [-1715 mm, 1660 mm])
+  }
+  bord = extrude(bord_schets, 8 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

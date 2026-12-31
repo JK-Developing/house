@@ -1,0 +1,21 @@
+partdown 3
+part "Glas begane grond" {
+  material "Glas" (density: 2500 kg/m3)
+  color "#9fb9c6"
+  made by "glass cutting"
+
+  // Zijlicht en keukenraam
+  sketch voor_schets on xz(188 mm) {
+    ruit_1 = rect(180 mm, 2140 mm, center: [-495 mm, 1160 mm])
+    ruit_2 = rect(930 mm, 1040 mm, center: [1120 mm, 1600 mm])
+  }
+  voor = extrude(voor_schets, 24 mm)
+  // Woonkamerraam
+  sketch achter_schets on xz(-8602 mm) {
+    ruit_1 = rect(1505 mm, 1610 mm, center: [-1142.5 mm, 1425 mm])
+    ruit_2 = rect(515 mm, 1610 mm, center: [-62.5 mm, 1425 mm])
+  }
+  achter = extrude(achter_schets, 24 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

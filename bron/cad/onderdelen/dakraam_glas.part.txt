@@ -1,0 +1,14 @@
+partdown 3
+part "Glas dakraam" {
+  material "Glas" (density: 2500 kg/m3)
+  color "#9fb9c6"
+  made by "glass cutting"
+
+  // Schuine ruit
+  sketch ruit_schets on yz(535 mm) {
+    strook = polygon([[2050 mm, 7222.2 mm], [2830 mm, 7831.6 mm], [2830 mm, 7856.6 mm], [2050 mm, 7247.2 mm]])
+  }
+  ruit = extrude(ruit_schets, 820 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

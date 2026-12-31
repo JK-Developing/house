@@ -1,0 +1,19 @@
+partdown 3
+part "Dak aan de straatkant" {
+  material "Betondakpan op dakelement" (density: 1200 kg/m3)
+  color "#80766a"
+  made by "roof tiling"
+
+  // Dakvlak van 38 graden met achttien rijen pannen
+  sketch dakvlak_schets on yz(-2885 mm) {
+    doorsnede = polygon([[-300 mm, 5156.1 mm], [-300 mm, 5396.1 mm], [-50 mm, 5536.5 mm], [-50 mm, 5591.5 mm], [200 mm, 5731.8 mm], [200 mm, 5786.8 mm], [450 mm, 5927.1 mm], [450 mm, 5982.1 mm], [700 mm, 6122.4 mm], [700 mm, 6177.4 mm], [950 mm, 6317.8 mm], [950 mm, 6372.8 mm], [1200 mm, 6513.1 mm], [1200 mm, 6568.1 mm], [1450 mm, 6708.4 mm], [1450 mm, 6763.4 mm], [1700 mm, 6903.7 mm], [1700 mm, 6958.7 mm], [1950 mm, 7099.1 mm], [1950 mm, 7154.1 mm], [2200 mm, 7294.4 mm], [2200 mm, 7349.4 mm], [2450 mm, 7489.7 mm], [2450 mm, 7544.7 mm], [2700 mm, 7685 mm], [2700 mm, 7740 mm], [2950 mm, 7880.4 mm], [2950 mm, 7935.4 mm], [3200 mm, 8075.7 mm], [3200 mm, 8130.7 mm], [3450 mm, 8271 mm], [3450 mm, 8326 mm], [3700 mm, 8466.3 mm], [3700 mm, 8521.3 mm], [3950 mm, 8661.7 mm], [3950 mm, 8716.7 mm], [4200 mm, 8857 mm], [4200 mm, 8672 mm]])
+  }
+  dakvlak = extrude(dakvlak_schets, 5770 mm)
+  // Opening voor het dakraam
+  sketch dakraam_schets on xy(9500 mm) {
+    opening = rect(980 mm, 940 mm, center: [945 mm, 2440 mm])
+  }
+  dakraam = cut(dakraam_schets)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
